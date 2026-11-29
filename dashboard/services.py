@@ -334,6 +334,16 @@ def run_live_optimization(config: SimulationConfig, baseline: dict, folder: Path
     if verified.status != "success":
         raise DashboardDataError(f"Verification of the best plan failed: {verified.status}")
 
+    if verified.completed_vehicles != config.vehicle_count:
+        raise DashboardDataError(
+            "Optimized simulation did not complete all vehicles."
+        )
+
+    if not is_feasible(config, best_alloc):
+        raise DashboardDataError(
+            "Recommended allocation violates modeled constraints."
+        )
+
     alternatives = []
     for index, alt in enumerate(found.alternatives, start=1):
         is_best = alt.allocation_counts == best_alloc
@@ -351,8 +361,14 @@ def run_live_optimization(config: SimulationConfig, baseline: dict, folder: Path
         "baseline": baseline["result"].to_dict(), "baseline_details": baseline["details"],
         "baseline_inference": baseline["inference"],
         "optimized": verified.to_dict(), "optimized_details": opt_details,
-        "delay_reduction_pct": pct_change(baseline["result"].average_delay_s,
-                                          verified.average_delay_s),
+        "delay_reduction_pct": (
+            -pct_change(
+                baseline["result"].average_delay_s,
+                verified.average_delay_s,
+            )
+            if baseline["result"].average_delay_s > 0
+            else None
+        ),
         "alternatives": alternatives, "trace": found.search_trace,
         "evaluations": found.evaluations, "iterations": found.iterations,
         "stop_reason": found.stop_reason, "data_source": "LIVE SUMO RUN (dashboard)",

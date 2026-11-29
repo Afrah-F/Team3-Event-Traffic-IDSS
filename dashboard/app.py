@@ -21,7 +21,12 @@ st.markdown(f"""
 .stApp {{ background: #f4f6f4; }}
 [data-testid="stSidebar"] {{ background: {DARK}; }}
 [data-testid="stSidebar"] * {{ color: white !important; }}
-[data-testid="stSidebar"] [data-baseweb="select"] * {{ color: #222 !important; }}
+[data-testid="stSidebar"] [data-baseweb="select"] * {{
+    color: #222 !important;
+}}
+[data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] * {{
+    color: #222 !important;
+}}
 [data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {{ display: none; }}
 [data-testid="stSidebar"] [role="radiogroup"] label {{ padding: 8px 10px; border-radius: 8px; }}
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{ background: rgba(255,255,255,0.15); }}
@@ -223,7 +228,8 @@ if page == "Dashboard":
     with card("Before vs. after (baseline vs. recommended plan)"):
         kpi_block(base, opt)
         d = run["delay_reduction_pct"]
-        st.caption(f"Average delay change: {d:+.2f}%. Baseline knowledge decision: "
+        delay_text = f"{d:.2f}%" if d is not None else "N/A"
+        st.caption(f"Average delay reduction: {delay_text}. Baseline knowledge decision: "
                    f"**{run['baseline_inference']['decision'].upper()}**.")
     with card("Average delay by gate: baseline vs. optimized"):
         bg, og = run["baseline_details"]["per_gate"], run["optimized_details"]["per_gate"]
@@ -253,11 +259,13 @@ elif page == "Simulation":
             st.warning(f"Live simulation is disabled: {why} Saved results still work on every page.")
         if go_sim:
             ss.running = True
+            ss.live_baseline = None
+            ss.live_config = None
             try:
                 config = svc.build_config(f_scen, int(f_seed), int(f_custom) or None)
-                ss.live_config = config
                 with st.spinner("Running SUMO baseline (about 10-60 seconds)..."):
                     ss.live_baseline = {"config": config, **svc.run_live_baseline(config)}
+                ss.live_config = config
                 st.success("Baseline finished.")
             except DashboardDataError as error:
                 st.error(str(error))
@@ -390,9 +398,19 @@ elif page == "Optimization":
         a_id = c1.selectbox("Plan A", ids, index=ids.index(recommended_id), key="cmp_a")
         b_id = c2.selectbox("Plan B", ids, index=min(1, len(ids) - 1), key="cmp_b")
         A, B = svc.find_alternative(run, a_id)["simulation"], svc.find_alternative(run, b_id)["simulation"]
-        comp = pd.DataFrame({"Metric": [m[1] for m in svc.METRICS],
-                             a_id: [A[m[0]] for m in svc.METRICS], b_id: [B[m[0]] for m in svc.METRICS]})
-        comp["B - A"] = comp[b_id] - comp[a_id]
+        if a_id == b_id:
+            st.info("Both plans are identical. Select different alternatives for a meaningful comparison.")
+
+        col_a = f"Plan A ({a_id})"
+        col_b = f"Plan B ({b_id})"
+
+        comp = pd.DataFrame({
+            "Metric": [m[1] for m in svc.METRICS],
+            col_a: [A[m[0]] for m in svc.METRICS],
+            col_b: [B[m[0]] for m in svc.METRICS],
+        })
+
+        comp["B - A"] = comp[col_b] - comp[col_a]
         st.dataframe(comp, hide_index=True, width="stretch")
         fig = go.Figure([go.Bar(name=a_id, x=ROUTE_IDS, y=[A["allocation_counts"][r] for r in ROUTE_IDS], marker_color=GREEN),
                          go.Bar(name=b_id, x=ROUTE_IDS, y=[B["allocation_counts"][r] for r in ROUTE_IDS], marker_color=GREY)])
