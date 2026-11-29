@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+    <edge id="ring_jR1_jP1" from="jR1" to="jP1" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="300.00,0.00 298.56,29.41 294.24,58.53 287.08,87.09 277.16,114.81" />
+    <edge id="ring_jP1_jR1" from="jP1" to="jR1" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="277.16,114.81 287.08,87.09 294.24,58.53 298.56,29.41 300.00,0.00" />
+    <edge id="ring_jP1_jR2" from="jP1" to="jR2" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="277.16,114.81 264.58,141.42 249.44,166.67 231.90,190.32 212.13,212.13" />
+    <edge id="ring_jR2_jP1" from="jR2" to="jP1" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="212.13,212.13 231.90,190.32 249.44,166.67 264.58,141.42 277.16,114.81" />
+    <edge id="ring_jR2_jR3" from="jR2" to="jR3" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="212.13,212.13 192.84,229.81 172.07,245.75 150.00,259.81 126.79,271.89 102.61,281.91 77.65,289.78 52.09,295.44 26.15,298.86 0.00,300.00" />
+    <edge id="ring_jR3_jR2" from="jR3" to="jR2" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="0.00,300.00 26.15,298.86 52.09,295.44 77.65,289.78 102.61,281.91 126.79,271.89 150.00,259.81 172.07,245.75 192.84,229.81 212.13,212.13" />
+    <edge id="ring_jR3_jP2" from="jR3" to="jP2" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="0.00,300.00 -29.41,298.56 -58.53,294.24 -87.09,287.08 -114.81,277.16" />
+    <edge id="ring_jP2_jR3" from="jP2" to="jR3" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-114.81,277.16 -87.09,287.08 -58.53,294.24 -29.41,298.56 0.00,300.00" />
+    <edge id="ring_jP2_jR4" from="jP2" to="jR4" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-114.81,277.16 -141.42,264.58 -166.67,249.44 -190.32,231.90 -212.13,212.13" />
+    <edge id="ring_jR4_jP2" from="jR4" to="jP2" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-212.13,212.13 -190.32,231.90 -166.67,249.44 -141.42,264.58 -114.81,277.16" />
+    <edge id="ring_jR4_jR5" from="jR4" to="jR5" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-212.13,212.13 -229.81,192.84 -245.75,172.07 -259.81,150.00 -271.89,126.79 -281.91,102.61 -289.78,77.65 -295.44,52.09 -298.86,26.15 -300.00,0.00" />
+    <edge id="ring_jR5_jR4" from="jR5" to="jR4" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-300.00,0.00 -298.86,26.15 -295.44,52.09 -289.78,77.65 -281.91,102.61 -271.89,126.79 -259.81,150.00 -245.75,172.07 -229.81,192.84 -212.13,212.13" />
+    <edge id="ring_jR5_jP3" from="jR5" to="jP3" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-300.00,0.00 -298.56,-29.41 -294.24,-58.53 -287.08,-87.09 -277.16,-114.81" />
+    <edge id="ring_jP3_jR5" from="jP3" to="jR5" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-277.16,-114.81 -287.08,-87.09 -294.24,-58.53 -298.56,-29.41 -300.00,0.00" />
+    <edge id="ring_jP3_jR6" from="jP3" to="jR6" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-277.16,-114.81 -264.58,-141.42 -249.44,-166.67 -231.90,-190.32 -212.13,-212.13" />
+    <edge id="ring_jR6_jP3" from="jR6" to="jP3" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-212.13,-212.13 -231.90,-190.32 -249.44,-166.67 -264.58,-141.42 -277.16,-114.81" />
+    <edge id="ring_jR6_jR7" from="jR6" to="jR7" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-212.13,-212.13 -192.84,-229.81 -172.07,-245.75 -150.00,-259.81 -126.79,-271.89 -102.61,-281.91 -77.65,-289.78 -52.09,-295.44 -26.15,-298.86 -0.00,-300.00" />
+    <edge id="ring_jR7_jR6" from="jR7" to="jR6" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="-0.00,-300.00 -26.15,-298.86 -52.09,-295.44 -77.65,-289.78 -102.61,-281.91 -126.79,-271.89 -150.00,-259.81 -172.07,-245.75 -192.84,-229.81 -212.13,-212.13" />
+    <edge id="ring_jR7_jP4" from="jR7" to="jP4" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="-0.00,-300.00 29.41,-298.56 58.53,-294.24 87.09,-287.08 114.81,-277.16" />
+    <edge id="ring_jP4_jR7" from="jP4" to="jR7" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="114.81,-277.16 87.09,-287.08 58.53,-294.24 29.41,-298.56 -0.00,-300.00" />
+    <edge id="ring_jP4_jR8" from="jP4" to="jR8" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="114.81,-277.16 141.42,-264.58 166.67,-249.44 190.32,-231.90 212.13,-212.13" />
+    <edge id="ring_jR8_jP4" from="jR8" to="jP4" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="212.13,-212.13 190.32,-231.90 166.67,-249.44 141.42,-264.58 114.81,-277.16" />
+    <edge id="ring_jR8_jR1" from="jR8" to="jR1" numLanes="2" speed="13.89" priority="3" name="Ring road (counter-clockwise)" shape="212.13,-212.13 229.81,-192.84 245.75,-172.07 259.81,-150.00 271.89,-126.79 281.91,-102.61 289.78,-77.65 295.44,-52.09 298.86,-26.15 300.00,-0.00" />
+    <edge id="ring_jR1_jR8" from="jR1" to="jR8" numLanes="2" speed="13.89" priority="3" name="Ring road (clockwise)" shape="300.00,-0.00 298.86,-26.15 295.44,-52.09 289.78,-77.65 281.91,-102.61 271.89,-126.79 259.81,-150.00 245.75,-172.07 229.81,-192.84 212.13,-212.13" />
+    <edge id="R1_approach" from="jR1" to="gate_R1" numLanes="1" speed="8.33" priority="2" name="Gate R1 approach" />
+    <edge id="R1_exit" from="gate_R1" to="exit_R1" numLanes="1" speed="13.89" priority="2" name="Gate R1 exit road" />
+    <edge id="R2_approach" from="jR2" to="gate_R2" numLanes="1" speed="8.33" priority="2" name="Gate R2 approach" />
+    <edge id="R2_exit" from="gate_R2" to="exit_R2" numLanes="1" speed="13.89" priority="2" name="Gate R2 exit road" />
+    <edge id="R3_approach" from="jR3" to="gate_R3" numLanes="1" speed="8.33" priority="2" name="Gate R3 approach" />
+    <edge id="R3_exit" from="gate_R3" to="exit_R3" numLanes="1" speed="13.89" priority="2" name="Gate R3 exit road" />
+    <edge id="R4_approach" from="jR4" to="gate_R4" numLanes="1" speed="8.33" priority="2" name="Gate R4 approach" />
+    <edge id="R4_exit" from="gate_R4" to="exit_R4" numLanes="1" speed="13.89" priority="2" name="Gate R4 exit road" />
+    <edge id="R5_approach" from="jR5" to="gate_R5" numLanes="1" speed="8.33" priority="2" name="Gate R5 approach" />
+    <edge id="R5_exit" from="gate_R5" to="exit_R5" numLanes="1" speed="13.89" priority="2" name="Gate R5 exit road" />
+    <edge id="R6_approach" from="jR6" to="gate_R6" numLanes="1" speed="8.33" priority="2" name="Gate R6 approach" />
+    <edge id="R6_exit" from="gate_R6" to="exit_R6" numLanes="1" speed="13.89" priority="2" name="Gate R6 exit road" />
+    <edge id="R7_approach" from="jR7" to="gate_R7" numLanes="1" speed="8.33" priority="2" name="Gate R7 approach" />
+    <edge id="R7_exit" from="gate_R7" to="exit_R7" numLanes="1" speed="13.89" priority="2" name="Gate R7 exit road" />
+    <edge id="R8_approach" from="jR8" to="gate_R8" numLanes="1" speed="8.33" priority="2" name="Gate R8 approach" />
+    <edge id="R8_exit" from="gate_R8" to="exit_R8" numLanes="1" speed="13.89" priority="2" name="Gate R8 exit road" />
+    <edge id="P1_aisle" from="P1_start" to="P1_gate" numLanes="2" speed="5.56" priority="1" name="Parking P1 (East) aisle" />
+    <edge id="P1_exit" from="P1_gate" to="jP1" numLanes="2" speed="5.56" priority="1" name="Parking P1 (East) exit" />
+    <edge id="P2_aisle" from="P2_start" to="P2_gate" numLanes="2" speed="5.56" priority="1" name="Parking P2 (North) aisle" />
+    <edge id="P2_exit" from="P2_gate" to="jP2" numLanes="2" speed="5.56" priority="1" name="Parking P2 (North) exit" />
+    <edge id="P3_aisle" from="P3_start" to="P3_gate" numLanes="2" speed="5.56" priority="1" name="Parking P3 (West) aisle" />
+    <edge id="P3_exit" from="P3_gate" to="jP3" numLanes="2" speed="5.56" priority="1" name="Parking P3 (West) exit" />
+    <edge id="P4_aisle" from="P4_start" to="P4_gate" numLanes="2" speed="5.56" priority="1" name="Parking P4 (South) aisle" />
+    <edge id="P4_exit" from="P4_gate" to="jP4" numLanes="2" speed="5.56" priority="1" name="Parking P4 (South) exit" />
+</edges>

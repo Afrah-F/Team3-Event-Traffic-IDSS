@@ -1,0 +1,443 @@
+[
+  {
+    "evaluation": 1,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 35.3656,
+    "clearance_time_s": 1944.0,
+    "valid": true
+  },
+  {
+    "evaluation": 2,
+    "allocation": {
+      "R1": 116,
+      "R2": 207,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 35.32326666666667,
+    "clearance_time_s": 1943.0,
+    "valid": true
+  },
+  {
+    "evaluation": 3,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 207,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.1755,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 4,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 147,
+      "R4": 206,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.750908333333335,
+    "clearance_time_s": 1942.0,
+    "valid": true
+  },
+  {
+    "evaluation": 5,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 147,
+      "R4": 146,
+      "R5": 206,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.43788333333333,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 6,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 206,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 38.26136666666667,
+    "clearance_time_s": 1944.0,
+    "valid": true
+  },
+  {
+    "evaluation": 7,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 206,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.4541,
+    "clearance_time_s": 1939.0,
+    "valid": true
+  },
+  {
+    "evaluation": 8,
+    "allocation": {
+      "R1": 116,
+      "R2": 147,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 206
+    },
+    "status": "success",
+    "average_delay_s": 37.00974166666666,
+    "clearance_time_s": 1946.0,
+    "valid": true
+  },
+  {
+    "evaluation": 9,
+    "allocation": {
+      "R1": 236,
+      "R2": 87,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.254275,
+    "clearance_time_s": 1945.0,
+    "valid": true
+  },
+  {
+    "evaluation": 10,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 207,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.30126666666666,
+    "clearance_time_s": 1944.0,
+    "valid": true
+  },
+  {
+    "evaluation": 11,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 147,
+      "R4": 206,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.88730833333334,
+    "clearance_time_s": 1942.0,
+    "valid": true
+  },
+  {
+    "evaluation": 12,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 147,
+      "R4": 146,
+      "R5": 206,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 39.161341666666665,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 13,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 206,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.614475,
+    "clearance_time_s": 1938.0,
+    "valid": true
+  },
+  {
+    "evaluation": 14,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 206,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.85478333333333,
+    "clearance_time_s": 1942.0,
+    "valid": true
+  },
+  {
+    "evaluation": 15,
+    "allocation": {
+      "R1": 176,
+      "R2": 87,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 206
+    },
+    "status": "success",
+    "average_delay_s": 37.13835,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 16,
+    "allocation": {
+      "R1": 236,
+      "R2": 147,
+      "R3": 87,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.56588333333333,
+    "clearance_time_s": 1942.0,
+    "valid": true
+  },
+  {
+    "evaluation": 17,
+    "allocation": {
+      "R1": 176,
+      "R2": 207,
+      "R3": 87,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.54239166666667,
+    "clearance_time_s": 1944.0,
+    "valid": true
+  },
+  {
+    "evaluation": 18,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 87,
+      "R4": 206,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 37.122925,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 19,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 87,
+      "R4": 146,
+      "R5": 206,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 38.06528333333333,
+    "clearance_time_s": 1943.0,
+    "valid": true
+  },
+  {
+    "evaluation": 20,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 87,
+      "R4": 146,
+      "R5": 146,
+      "R6": 206,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 38.37461666666667,
+    "clearance_time_s": 1942.0,
+    "valid": true
+  },
+  {
+    "evaluation": 21,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 87,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 206,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.970925,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 22,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 87,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 206
+    },
+    "status": "success",
+    "average_delay_s": 36.95245,
+    "clearance_time_s": 1944.0,
+    "valid": true
+  },
+  {
+    "evaluation": 23,
+    "allocation": {
+      "R1": 236,
+      "R2": 147,
+      "R3": 147,
+      "R4": 86,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 35.89769166666667,
+    "clearance_time_s": 1940.0,
+    "valid": true
+  },
+  {
+    "evaluation": 24,
+    "allocation": {
+      "R1": 176,
+      "R2": 207,
+      "R3": 147,
+      "R4": 86,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 38.251075,
+    "clearance_time_s": 1945.0,
+    "valid": true
+  },
+  {
+    "evaluation": 25,
+    "allocation": {
+      "R1": 176,
+      "R2": 147,
+      "R3": 207,
+      "R4": 86,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "status": "success",
+    "average_delay_s": 36.88908333333333,
+    "clearance_time_s": 1945.0,
+    "valid": true
+  },
+  {
+    "event": "accepted_move",
+    "iteration": 1,
+    "allocation": {
+      "R1": 116,
+      "R2": 207,
+      "R3": 147,
+      "R4": 146,
+      "R5": 146,
+      "R6": 146,
+      "R7": 146,
+      "R8": 146
+    },
+    "average_delay_s": 35.32326666666667,
+    "clearance_time_s": 1943.0
+  }
+]

@@ -1,0 +1,127 @@
+{
+    "description": "Gate green times calibrated in SUMO so that saturated gate discharge per departure window matches config/scenarios.json route_capacity.",
+    "method": {
+        "test": "saturated single-lane gate approach, inflow 3000 veh/h inserted at the approach start",
+        "count": "arrivals at the end of the exit edge in [600, 2400) s",
+        "green_grid_s": [
+            6.0,
+            30.0,
+            1.0
+        ],
+        "seed": 42,
+        "window_s": 1800.0,
+        "vehicle_type": {
+            "id": "passenger_car",
+            "vClass": "passenger",
+            "length": "5.00",
+            "minGap": "2.50",
+            "accel": "2.6",
+            "decel": "4.5",
+            "sigma": "0.5",
+            "tau": "1.0",
+            "maxSpeed": "33.33",
+            "speedDev": "0.1"
+        }
+    },
+    "saturation_curve_mean_vehicles_per_window": {
+        "6": 74.88,
+        "7": 90,
+        "8": 99.62,
+        "9": 119.75,
+        "10": 124,
+        "11": 146.75,
+        "12": 151.12,
+        "13": 170,
+        "14": 180,
+        "15": 192.12,
+        "16": 207.88,
+        "17": 214.88,
+        "18": 232.88,
+        "19": 242.25,
+        "20": 256.38,
+        "21": 269.62,
+        "22": 280.38,
+        "23": 294.75,
+        "24": 305.12,
+        "25": 319.12,
+        "26": 330.38,
+        "27": 343.88,
+        "28": 355.5,
+        "29": 368.88,
+        "30": 382.25
+    },
+    "gates": {
+        "R1": {
+            "target_vehicles_per_window": 300,
+            "green_s": 24.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 306,
+            "measured_vehicles_per_hour": 612.0,
+            "relative_error": 0.02
+        },
+        "R2": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 257,
+            "measured_vehicles_per_hour": 514.0,
+            "relative_error": 0.028
+        },
+        "R3": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 257,
+            "measured_vehicles_per_hour": 514.0,
+            "relative_error": 0.028
+        },
+        "R4": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 255,
+            "measured_vehicles_per_hour": 510.0,
+            "relative_error": 0.02
+        },
+        "R5": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 261,
+            "measured_vehicles_per_hour": 522.0,
+            "relative_error": 0.044
+        },
+        "R6": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 253,
+            "measured_vehicles_per_hour": 506.0,
+            "relative_error": 0.012
+        },
+        "R7": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 253,
+            "measured_vehicles_per_hour": 506.0,
+            "relative_error": 0.012
+        },
+        "R8": {
+            "target_vehicles_per_window": 250,
+            "green_s": 20.0,
+            "yellow_s": 3.0,
+            "cycle_s": 60.0,
+            "measured_vehicles_per_window": 256,
+            "measured_vehicles_per_hour": 512.0,
+            "relative_error": 0.024
+        }
+    }
+}

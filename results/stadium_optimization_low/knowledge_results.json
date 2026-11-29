@@ -1,0 +1,2907 @@
+{
+  "scenario": "low",
+  "network_version": "stadium-4lot-8gate-v1",
+  "vehicle_count": 400,
+  "baseline_inference": {
+    "decision": "accept",
+    "fired_rule_ids": [
+      "MR3"
+    ],
+    "warnings": [],
+    "inference_trace": [
+      {
+        "rule_id": "MR3",
+        "if_facts": [
+          "candidate_valid",
+          "simulation_reliable"
+        ],
+        "then_fact": "decision_accept",
+        "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+      }
+    ],
+    "working_memory": [
+      "candidate_valid",
+      "decision_accept",
+      "simulation_reliable"
+    ]
+  },
+  "optimized_inference": {
+    "decision": "accept",
+    "fired_rule_ids": [
+      "MR3"
+    ],
+    "warnings": [],
+    "inference_trace": [
+      {
+        "rule_id": "MR3",
+        "if_facts": [
+          "candidate_valid",
+          "simulation_reliable"
+        ],
+        "then_fact": "decision_accept",
+        "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+      }
+    ],
+    "working_memory": [
+      "candidate_valid",
+      "decision_accept",
+      "simulation_reliable"
+    ]
+  },
+  "explanation": {
+    "recommendation": "optimized",
+    "summary": "Optimized run had 0.35 s lower measured average delay.",
+    "comparison": {
+      "baseline_delay_s": 24.2228,
+      "optimized_delay_s": 23.874375,
+      "delay_change_s": -0.3484249999999989,
+      "delay_change_pct": -1.4384175239856618,
+      "clearance_change_s": 0.0
+    },
+    "route_shifts": {
+      "R1": {
+        "before": 120,
+        "after": 120,
+        "change": 0
+      },
+      "R2": {
+        "before": 60,
+        "after": 40,
+        "change": -20
+      },
+      "R3": {
+        "before": 48,
+        "after": 48,
+        "change": 0
+      },
+      "R4": {
+        "before": 44,
+        "after": 44,
+        "change": 0
+      },
+      "R5": {
+        "before": 40,
+        "after": 40,
+        "change": 0
+      },
+      "R6": {
+        "before": 36,
+        "after": 56,
+        "change": 20
+      },
+      "R7": {
+        "before": 28,
+        "after": 28,
+        "change": 0
+      },
+      "R8": {
+        "before": 24,
+        "after": 24,
+        "change": 0
+      }
+    },
+    "warnings": [
+      "Use only runs with the same network and departure assumptions; this must be checked by the team."
+    ]
+  },
+  "risk_analysis": {
+    "baseline_demand_vehicles": 400,
+    "baseline_departure_window_s": 1800,
+    "cases": [
+      {
+        "scenario": "demand_plus_10%",
+        "capacity_feasible": true,
+        "demand_vehicles": 440,
+        "allocation_counts": {
+          "R1": 132,
+          "R2": 44,
+          "R3": 53,
+          "R4": 48,
+          "R5": 44,
+          "R6": 62,
+          "R7": 31,
+          "R8": 26
+        },
+        "route_capacity": {
+          "R1": 300,
+          "R2": 250,
+          "R3": 250,
+          "R4": 250,
+          "R5": 250,
+          "R6": 250,
+          "R7": 250,
+          "R8": 250
+        },
+        "exceeded_routes": [],
+        "assumption": "Demand rises; original allocation shares are retained.",
+        "warning": "Preliminary capacity checks only; requires SUMO evaluation."
+      },
+      {
+        "scenario": "demand_plus_20%",
+        "capacity_feasible": true,
+        "demand_vehicles": 480,
+        "allocation_counts": {
+          "R1": 144,
+          "R2": 48,
+          "R3": 58,
+          "R4": 53,
+          "R5": 48,
+          "R6": 67,
+          "R7": 33,
+          "R8": 29
+        },
+        "route_capacity": {
+          "R1": 300,
+          "R2": 250,
+          "R3": 250,
+          "R4": 250,
+          "R5": 250,
+          "R6": 250,
+          "R7": 250,
+          "R8": 250
+        },
+        "exceeded_routes": [],
+        "assumption": "Demand rises; original allocation shares are retained.",
+        "warning": "Preliminary capacity checks only; requires SUMO evaluation."
+      },
+      {
+        "scenario": "R1_capacity_minus_20%",
+        "capacity_feasible": true,
+        "demand_vehicles": 400,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "route_capacity": {
+          "R1": 240,
+          "R2": 250,
+          "R3": 250,
+          "R4": 250,
+          "R5": 250,
+          "R6": 250,
+          "R7": 250,
+          "R8": 250
+        },
+        "exceeded_routes": [],
+        "assumption": "One route loses assumed capacity; allocation is unchanged.",
+        "warning": "Preliminary capacity checks only; requires SUMO evaluation."
+      },
+      {
+        "scenario": "departure_window_x_0.75",
+        "capacity_feasible": true,
+        "demand_vehicles": 400,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "route_capacity": {
+          "R1": 225,
+          "R2": 187,
+          "R3": 187,
+          "R4": 187,
+          "R5": 187,
+          "R6": 187,
+          "R7": 187,
+          "R8": 187
+        },
+        "exceeded_routes": [],
+        "assumption": "ASSUMPTION ONLY: modeled capacities scale linearly with window length.",
+        "warning": "Preliminary capacity checks only; requires SUMO evaluation."
+      },
+      {
+        "scenario": "departure_window_x_1.25",
+        "capacity_feasible": true,
+        "demand_vehicles": 400,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "route_capacity": {
+          "R1": 375,
+          "R2": 312,
+          "R3": 312,
+          "R4": 312,
+          "R5": 312,
+          "R6": 312,
+          "R7": 312,
+          "R8": 312
+        },
+        "exceeded_routes": [],
+        "assumption": "ASSUMPTION ONLY: modeled capacities scale linearly with window length.",
+        "warning": "Preliminary capacity checks only; requires SUMO evaluation."
+      }
+    ],
+    "sensitive_to_assumptions": false,
+    "warning": "Sensitivity checks are not measured delays or operational safety guarantees."
+  },
+  "alternatives": [
+    {
+      "alternative_id": "Option_1",
+      "is_recommended": true,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "bfae7f689496434587d27033cb736133",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 23.874375,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.5275,
+        "mean_queue_vehicles": 2.2503879979306776,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.35 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 23.874375,
+          "delay_change_s": -0.3484249999999989,
+          "delay_change_pct": -1.4384175239856618,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 56,
+            "change": 20
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_2",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "c61e292d00f34ea48ae0bca6112ad093",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 28,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 23.896325,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.5275,
+        "mean_queue_vehicles": 2.2245214692188306,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.33 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 23.896325,
+          "delay_change_s": -0.3264749999999985,
+          "delay_change_pct": -1.34780041943953,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 56,
+            "change": 20
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_3",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "37cd1078de844b7d908bfadaff398a6a",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 56,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 23.9599,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.55,
+        "mean_queue_vehicles": 2.2622866011381273,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.26 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 23.9599,
+          "delay_change_s": -0.26289999999999836,
+          "delay_change_pct": -1.0853410836071733,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 56,
+            "change": 20
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_4",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "cd9322a8bc31468093cd487df15659eb",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 44
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.021825,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.695,
+        "mean_queue_vehicles": 2.248836006207967,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.20 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.021825,
+          "delay_change_s": -0.20097499999999968,
+          "delay_change_pct": -0.82969351189788,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 44,
+            "change": 20
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_5",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "edcc0f8b12c9440b8a116d9c19118df4",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 28,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 44
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.024425,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.7675,
+        "mean_queue_vehicles": 2.2503879979306776,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.20 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.024425,
+          "delay_change_s": -0.19837499999999864,
+          "delay_change_pct": -0.818959822976694,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 44,
+            "change": 20
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_6",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "28bd74ccc0884e019ab8536a2bee1ed1",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 140,
+          "R2": 60,
+          "R3": 28,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.09985,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.8275,
+        "mean_queue_vehicles": 2.2855664769787896,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.12 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.09985,
+          "delay_change_s": -0.12294999999999945,
+          "delay_change_pct": -0.5075796357151091,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 140,
+            "change": 20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_7",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "445a0b51f09a4046a6f2283fc80159e1",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 28,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 48,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.1328,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.8725,
+        "mean_queue_vehicles": 2.2871184687015003,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.09 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.1328,
+          "delay_change_s": -0.08999999999999986,
+          "delay_change_pct": -0.3715507703485966,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 48,
+            "change": 20
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_8",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "aaa3f04e3a6f4756ad9dab526732a184",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 44
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.134125,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.9075,
+        "mean_queue_vehicles": 2.2928091050181068,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.09 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.134125,
+          "delay_change_s": -0.0886749999999985,
+          "delay_change_pct": -0.36608071734068115,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 44,
+            "change": 20
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_9",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "1d54944926b44d5a8bba737b590b0039",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 80,
+          "R3": 28,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.195425,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.9325,
+        "mean_queue_vehicles": 2.291774443869633,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "optimized",
+        "summary": "Optimized run had 0.03 s lower measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.195425,
+          "delay_change_s": -0.02737499999999926,
+          "delay_change_pct": -0.11301335931436193,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 80,
+            "change": 20
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_10",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "1d32bc91f2794d62905be92f0f3057f2",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.2228,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.6225,
+        "mean_queue_vehicles": 2.306777030522504,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "review",
+        "summary": "Average delay and clearance time did not distinguish the runs.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.2228,
+          "delay_change_s": 0.0,
+          "delay_change_pct": 0.0,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_11",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "03c59e6f800642dd9329961ea2d44ab7",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 80,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.271025,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.595,
+        "mean_queue_vehicles": 2.315571650284532,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.05 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.271025,
+          "delay_change_s": 0.04822500000000218,
+          "delay_change_pct": 0.19908928777846568,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 80,
+            "change": 20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_12",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "c7b2fe658df94343a5e830d3726c839d",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 60,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.305425,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.85,
+        "mean_queue_vehicles": 2.3233316088980858,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.08 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.305425,
+          "delay_change_s": 0.08262500000000017,
+          "delay_change_pct": 0.34110424888947677,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 60,
+            "change": 20
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_13",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "9f2676237141460fbe3c533775840619",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 68,
+          "R4": 24,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.313725,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.7425,
+        "mean_queue_vehicles": 2.3233316088980858,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.09 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.313725,
+          "delay_change_s": 0.09092500000000214,
+          "delay_change_pct": 0.37536948659941105,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 68,
+            "change": 20
+          },
+          "R4": {
+            "before": 44,
+            "after": 24,
+            "change": -20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_14",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "a018fb1f77f64fb99db485767cf77f6d",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 80,
+          "R3": 48,
+          "R4": 24,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.315225,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.0875,
+        "mean_queue_vehicles": 2.315054319710295,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.09 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.315225,
+          "delay_change_s": 0.0924250000000022,
+          "delay_change_pct": 0.38156199943855457,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 80,
+            "change": 20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 24,
+            "change": -20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_15",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "ebcd44e097444c408d17ea97fdddc5f5",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 48,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.340125,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.0025,
+        "mean_queue_vehicles": 2.3512674599068806,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.12 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.340125,
+          "delay_change_s": 0.11732500000000101,
+          "delay_change_pct": 0.48435771256832827,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 48,
+            "change": 20
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_16",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "e876188537484d419d2701c4e4cae57b",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 48,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.358325,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.0875,
+        "mean_queue_vehicles": 2.3362648732540094,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.14 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.358325,
+          "delay_change_s": 0.13552500000000123,
+          "delay_change_pct": 0.559493535016601,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 48,
+            "change": 20
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_17",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "ba8d3437d13d46c591ea25b5062722a9",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 140,
+          "R2": 60,
+          "R3": 48,
+          "R4": 24,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.361725,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.085,
+        "mean_queue_vehicles": 2.3041903776513193,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.14 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.361725,
+          "delay_change_s": 0.1389250000000004,
+          "delay_change_pct": 0.5735298974519891,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 140,
+            "change": 20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 24,
+            "change": -20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_18",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "604a9482cd484b41af9e41868cafa590",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 48,
+          "R4": 64,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.3708,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.9775,
+        "mean_queue_vehicles": 2.3652353854112778,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.15 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.3708,
+          "delay_change_s": 0.1479999999999997,
+          "delay_change_pct": 0.610994600128803,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 64,
+            "change": 20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_19",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "85b46726f53f43edaf91e9455d10419a",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 40,
+          "R3": 68,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.397525,
+        "clearance_time_s": 1934.0,
+        "average_travel_time_s": 104.8175,
+        "mean_queue_vehicles": 2.3469493278179936,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.17 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.397525,
+          "delay_change_s": 0.17472500000000224,
+          "delay_change_pct": 0.721324537212883,
+          "clearance_change_s": 1.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 68,
+            "change": 20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_20",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "cc2151335710404bae17d8835999bc2b",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 48,
+          "R4": 44,
+          "R5": 60,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.402825,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.8625,
+        "mean_queue_vehicles": 2.354371443352302,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.18 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.402825,
+          "delay_change_s": 0.18002500000000055,
+          "delay_change_pct": 0.7432047492445157,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 60,
+            "change": 20
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_21",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "b730c42f79964e73a5b1f4d3e0f397ad",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 48,
+          "R4": 64,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.406925,
+        "clearance_time_s": 1934.0,
+        "average_travel_time_s": 104.96,
+        "mean_queue_vehicles": 2.3676318510858323,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.18 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.406925,
+          "delay_change_s": 0.18412500000000165,
+          "delay_change_pct": 0.7601309510048453,
+          "clearance_change_s": 1.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 64,
+            "change": 20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_22",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "e56cb279bf2e4df7bf3c9c361c4a0538",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 28,
+          "R4": 64,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.45345,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.0125,
+        "mean_queue_vehicles": 2.3569580962234866,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.23 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.45345,
+          "delay_change_s": 0.2306500000000007,
+          "delay_change_pct": 0.9522020575656022,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 64,
+            "change": 20
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_23",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "151f5c6e93af419e9bd530c7c8883d29",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 140,
+          "R2": 40,
+          "R3": 48,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.4676,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 104.8875,
+        "mean_queue_vehicles": 2.339368856699431,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.24 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.4676,
+          "delay_change_s": 0.24480000000000146,
+          "delay_change_pct": 1.0106180953481905,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 140,
+            "change": 20
+          },
+          "R2": {
+            "before": 60,
+            "after": 40,
+            "change": -20
+          },
+          "R3": {
+            "before": 48,
+            "after": 48,
+            "change": 0
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_24",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "b8edf62bef4f422ebc001e12e500b032",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 100,
+          "R2": 60,
+          "R3": 68,
+          "R4": 44,
+          "R5": 40,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.702475,
+        "clearance_time_s": 1933.0,
+        "average_travel_time_s": 105.0625,
+        "mean_queue_vehicles": 2.4097258147956544,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.48 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.702475,
+          "delay_change_s": 0.4796750000000003,
+          "delay_change_pct": 1.9802623974107052,
+          "clearance_change_s": 0.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 100,
+            "change": -20
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 68,
+            "change": 20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 40,
+            "change": 0
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    },
+    {
+      "alternative_id": "Option_25",
+      "is_recommended": false,
+      "simulation": {
+        "status": "success",
+        "scenario_id": "low",
+        "run_id": "13cbe0220bb14a758d56e77d682fd5c8",
+        "seed": 42,
+        "allocation_counts": {
+          "R1": 120,
+          "R2": 60,
+          "R3": 28,
+          "R4": 44,
+          "R5": 60,
+          "R6": 36,
+          "R7": 28,
+          "R8": 24
+        },
+        "departed_vehicles": 400,
+        "completed_vehicles": 400,
+        "average_delay_s": 24.7213,
+        "clearance_time_s": 1934.0,
+        "average_travel_time_s": 105.25,
+        "mean_queue_vehicles": 2.3779731127197516,
+        "warnings": []
+      },
+      "inference": {
+        "decision": "accept",
+        "fired_rule_ids": [
+          "MR3"
+        ],
+        "warnings": [],
+        "inference_trace": [
+          {
+            "rule_id": "MR3",
+            "if_facts": [
+              "candidate_valid",
+              "simulation_reliable"
+            ],
+            "then_fact": "decision_accept",
+            "explanation": "The candidate passed the defined checks; this is not a safety guarantee."
+          }
+        ],
+        "working_memory": [
+          "candidate_valid",
+          "decision_accept",
+          "simulation_reliable"
+        ]
+      },
+      "explanation": {
+        "recommendation": "baseline",
+        "summary": "Optimized run had 0.50 s higher measured average delay.",
+        "comparison": {
+          "baseline_delay_s": 24.2228,
+          "optimized_delay_s": 24.7213,
+          "delay_change_s": 0.49849999999999994,
+          "delay_change_pct": 2.057978433541952,
+          "clearance_change_s": 1.0
+        },
+        "route_shifts": {
+          "R1": {
+            "before": 120,
+            "after": 120,
+            "change": 0
+          },
+          "R2": {
+            "before": 60,
+            "after": 60,
+            "change": 0
+          },
+          "R3": {
+            "before": 48,
+            "after": 28,
+            "change": -20
+          },
+          "R4": {
+            "before": 44,
+            "after": 44,
+            "change": 0
+          },
+          "R5": {
+            "before": 40,
+            "after": 60,
+            "change": 20
+          },
+          "R6": {
+            "before": 36,
+            "after": 36,
+            "change": 0
+          },
+          "R7": {
+            "before": 28,
+            "after": 28,
+            "change": 0
+          },
+          "R8": {
+            "before": 24,
+            "after": 24,
+            "change": 0
+          }
+        },
+        "warnings": [
+          "Use only runs with the same network and departure assumptions; this must be checked by the team."
+        ]
+      }
+    }
+  ]
+}

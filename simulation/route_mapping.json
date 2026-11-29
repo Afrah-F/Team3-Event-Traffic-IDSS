@@ -1,0 +1,154 @@
+{
+    "network_version": "stadium-4lot-8gate-v1",
+    "network_file": "network.net.xml",
+    "origins": {
+        "P1": {
+            "departure_edge": "P1_aisle",
+            "label": "Parking P1 (East)"
+        },
+        "P2": {
+            "departure_edge": "P2_aisle",
+            "label": "Parking P2 (North)"
+        },
+        "P3": {
+            "departure_edge": "P3_aisle",
+            "label": "Parking P3 (West)"
+        },
+        "P4": {
+            "departure_edge": "P4_aisle",
+            "label": "Parking P4 (South)"
+        }
+    },
+    "gates": {
+        "R1": {
+            "tls_id": "gate_R1",
+            "approach_edge": "R1_approach",
+            "exit_edge": "R1_exit",
+            "direction": "East",
+            "color": "230,25,75",
+            "green_s": 24.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R2": {
+            "tls_id": "gate_R2",
+            "approach_edge": "R2_approach",
+            "exit_edge": "R2_exit",
+            "direction": "North-East",
+            "color": "245,130,48",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R3": {
+            "tls_id": "gate_R3",
+            "approach_edge": "R3_approach",
+            "exit_edge": "R3_exit",
+            "direction": "North",
+            "color": "255,200,25",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R4": {
+            "tls_id": "gate_R4",
+            "approach_edge": "R4_approach",
+            "exit_edge": "R4_exit",
+            "direction": "North-West",
+            "color": "60,180,75",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R5": {
+            "tls_id": "gate_R5",
+            "approach_edge": "R5_approach",
+            "exit_edge": "R5_exit",
+            "direction": "West",
+            "color": "70,240,240",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R6": {
+            "tls_id": "gate_R6",
+            "approach_edge": "R6_approach",
+            "exit_edge": "R6_exit",
+            "direction": "South-West",
+            "color": "0,130,200",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R7": {
+            "tls_id": "gate_R7",
+            "approach_edge": "R7_approach",
+            "exit_edge": "R7_exit",
+            "direction": "South",
+            "color": "145,30,180",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        },
+        "R8": {
+            "tls_id": "gate_R8",
+            "approach_edge": "R8_approach",
+            "exit_edge": "R8_exit",
+            "direction": "South-East",
+            "color": "240,50,230",
+            "green_s": 20.0,
+            "cycle_s": 60.0,
+            "yellow_s": 3.0
+        }
+    },
+    "routes": {
+        "R1": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR1 R1_approach R1_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR3 ring_jR3_jR2 ring_jR2_jP1 ring_jP1_jR1 R1_approach R1_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR6 ring_jR6_jR7 ring_jR7_jP4 ring_jP4_jR8 ring_jR8_jR1 R1_approach R1_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR8 ring_jR8_jR1 R1_approach R1_exit"
+        },
+        "R2": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR2 R2_approach R2_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR3 ring_jR3_jR2 R2_approach R2_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR5 ring_jR5_jR4 ring_jR4_jP2 ring_jP2_jR3 ring_jR3_jR2 R2_approach R2_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR8 ring_jR8_jR1 ring_jR1_jP1 ring_jP1_jR2 R2_approach R2_exit"
+        },
+        "R3": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR2 ring_jR2_jR3 R3_approach R3_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR3 R3_approach R3_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR5 ring_jR5_jR4 ring_jR4_jP2 ring_jP2_jR3 R3_approach R3_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR8 ring_jR8_jR1 ring_jR1_jP1 ring_jP1_jR2 ring_jR2_jR3 R3_approach R3_exit"
+        },
+        "R4": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR2 ring_jR2_jR3 ring_jR3_jP2 ring_jP2_jR4 R4_approach R4_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR4 R4_approach R4_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR5 ring_jR5_jR4 R4_approach R4_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR7 ring_jR7_jR6 ring_jR6_jP3 ring_jP3_jR5 ring_jR5_jR4 R4_approach R4_exit"
+        },
+        "R5": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR2 ring_jR2_jR3 ring_jR3_jP2 ring_jP2_jR4 ring_jR4_jR5 R5_approach R5_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR4 ring_jR4_jR5 R5_approach R5_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR5 R5_approach R5_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR7 ring_jR7_jR6 ring_jR6_jP3 ring_jP3_jR5 R5_approach R5_exit"
+        },
+        "R6": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR1 ring_jR1_jR8 ring_jR8_jP4 ring_jP4_jR7 ring_jR7_jR6 R6_approach R6_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR4 ring_jR4_jR5 ring_jR5_jP3 ring_jP3_jR6 R6_approach R6_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR6 R6_approach R6_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR7 ring_jR7_jR6 R6_approach R6_exit"
+        },
+        "R7": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR1 ring_jR1_jR8 ring_jR8_jP4 ring_jP4_jR7 R7_approach R7_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR4 ring_jR4_jR5 ring_jR5_jP3 ring_jP3_jR6 ring_jR6_jR7 R7_approach R7_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR6 ring_jR6_jR7 R7_approach R7_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR7 R7_approach R7_exit"
+        },
+        "R8": {
+            "P1": "P1_aisle P1_exit ring_jP1_jR1 ring_jR1_jR8 R8_approach R8_exit",
+            "P2": "P2_aisle P2_exit ring_jP2_jR3 ring_jR3_jR2 ring_jR2_jP1 ring_jP1_jR1 ring_jR1_jR8 R8_approach R8_exit",
+            "P3": "P3_aisle P3_exit ring_jP3_jR6 ring_jR6_jR7 ring_jR7_jP4 ring_jP4_jR8 R8_approach R8_exit",
+            "P4": "P4_aisle P4_exit ring_jP4_jR8 R8_approach R8_exit"
+        }
+    }
+}
