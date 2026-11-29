@@ -32,6 +32,7 @@ import xml.etree.ElementTree as ET
 from functools import partial
 from pathlib import Path
 from statistics import mean
+import os
 
 BASE = Path(__file__).resolve().parent
 PROJECT = BASE.parent
@@ -169,10 +170,8 @@ def write_sumocfg(path: Path, route_file: Path, *, tripinfo: Path | None = None,
                   seed: int, end_s: int = DEFAULT_MAX_SIMULATION_S, gui: bool = True) -> Path:
     """Write a .sumocfg using paths relative to its own folder."""
     def rel(p: Path) -> str:
-        try:
-            return Path(p).resolve().relative_to(path.parent.resolve()).as_posix()
-        except ValueError:
-            return Path(p).resolve().as_posix()
+        import os
+        return Path(os.path.relpath(Path(p).resolve(), path.parent.resolve())).as_posix()
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',

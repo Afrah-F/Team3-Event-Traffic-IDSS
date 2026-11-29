@@ -1,0 +1,443 @@
+[
+  {
+    "evaluation": 1,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.51615,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 2,
+    "allocation": {
+      "R1": 200,
+      "R2": 160,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.814075,
+    "clearance_time_s": 1934.0,
+    "valid": true
+  },
+  {
+    "evaluation": 3,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 136,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.509825,
+    "clearance_time_s": 1934.0,
+    "valid": true
+  },
+  {
+    "evaluation": 4,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 96,
+      "R4": 128,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.951525,
+    "clearance_time_s": 1941.0,
+    "valid": true
+  },
+  {
+    "evaluation": 5,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 96,
+      "R4": 88,
+      "R5": 120,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.822225,
+    "clearance_time_s": 1940.0,
+    "valid": true
+  },
+  {
+    "evaluation": 6,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 112,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.853125,
+    "clearance_time_s": 1939.0,
+    "valid": true
+  },
+  {
+    "evaluation": 7,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 96,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.8193625,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 8,
+    "allocation": {
+      "R1": 200,
+      "R2": 120,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 88
+    },
+    "status": "success",
+    "average_delay_s": 29.7619875,
+    "clearance_time_s": 1939.0,
+    "valid": true
+  },
+  {
+    "evaluation": 9,
+    "allocation": {
+      "R1": 280,
+      "R2": 80,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 34.6452875,
+    "clearance_time_s": 1938.0,
+    "valid": true
+  },
+  {
+    "evaluation": 10,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 136,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 31.0880125,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 11,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 128,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.7036375,
+    "clearance_time_s": 1937.0,
+    "valid": true
+  },
+  {
+    "evaluation": 12,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 88,
+      "R5": 120,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.8666375,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 13,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 112,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 29.761225,
+    "clearance_time_s": 1943.0,
+    "valid": true
+  },
+  {
+    "evaluation": 14,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 96,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.219175,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 15,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 88
+    },
+    "status": "success",
+    "average_delay_s": 31.0862125,
+    "clearance_time_s": 1934.0,
+    "valid": true
+  },
+  {
+    "evaluation": 16,
+    "allocation": {
+      "R1": 280,
+      "R2": 120,
+      "R3": 56,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 34.9496875,
+    "clearance_time_s": 1940.0,
+    "valid": true
+  },
+  {
+    "evaluation": 17,
+    "allocation": {
+      "R1": 240,
+      "R2": 160,
+      "R3": 56,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 31.387775,
+    "clearance_time_s": 1939.0,
+    "valid": true
+  },
+  {
+    "evaluation": 18,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 56,
+      "R4": 128,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.91505,
+    "clearance_time_s": 1936.0,
+    "valid": true
+  },
+  {
+    "evaluation": 19,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 56,
+      "R4": 88,
+      "R5": 120,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.5721375,
+    "clearance_time_s": 1936.0,
+    "valid": true
+  },
+  {
+    "evaluation": 20,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 56,
+      "R4": 88,
+      "R5": 80,
+      "R6": 112,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 30.58265,
+    "clearance_time_s": 1936.0,
+    "valid": true
+  },
+  {
+    "evaluation": 21,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 56,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 96,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 31.6152125,
+    "clearance_time_s": 1934.0,
+    "valid": true
+  },
+  {
+    "evaluation": 22,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 56,
+      "R4": 88,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 88
+    },
+    "status": "success",
+    "average_delay_s": 31.2421625,
+    "clearance_time_s": 1935.0,
+    "valid": true
+  },
+  {
+    "evaluation": 23,
+    "allocation": {
+      "R1": 280,
+      "R2": 120,
+      "R3": 96,
+      "R4": 48,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 35.5553,
+    "clearance_time_s": 1940.0,
+    "valid": true
+  },
+  {
+    "evaluation": 24,
+    "allocation": {
+      "R1": 240,
+      "R2": 160,
+      "R3": 96,
+      "R4": 48,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 32.5426375,
+    "clearance_time_s": 1939.0,
+    "valid": true
+  },
+  {
+    "evaluation": 25,
+    "allocation": {
+      "R1": 240,
+      "R2": 120,
+      "R3": 136,
+      "R4": 48,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "status": "success",
+    "average_delay_s": 31.7981,
+    "clearance_time_s": 1938.0,
+    "valid": true
+  },
+  {
+    "event": "accepted_move",
+    "iteration": 1,
+    "allocation": {
+      "R1": 240,
+      "R2": 80,
+      "R3": 96,
+      "R4": 128,
+      "R5": 80,
+      "R6": 72,
+      "R7": 56,
+      "R8": 48
+    },
+    "average_delay_s": 29.7036375,
+    "clearance_time_s": 1937.0
+  }
+]
