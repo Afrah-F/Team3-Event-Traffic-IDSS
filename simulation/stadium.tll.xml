@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tlLogics>
+    <tlLogic id="gate_R1" type="static" programID="0" offset="0">
+        <phase duration="24" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="33" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R2" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R3" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R4" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R5" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R6" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R7" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+    <tlLogic id="gate_R8" type="static" programID="0" offset="0">
+        <phase duration="20" state="G" name="open" />
+        <phase duration="3" state="y" name="closing" />
+        <phase duration="37" state="r" name="closed" />
+    </tlLogic>
+</tlLogics>

@@ -1,0 +1,47 @@
+{
+  "scenarios": [
+    {
+      "scenario": "low",
+      "vehicles": 400,
+      "baseline_decision": "accept",
+      "optimized_decision": "accept",
+      "baseline_delay_s": 24.2228,
+      "optimized_delay_s": 23.874375,
+      "delay_reduction_pct": 1.4384175239856618,
+      "total_alternatives": 25,
+      "accepted_alternatives": 25,
+      "risk_cases": 5,
+      "status": "passed"
+    },
+    {
+      "scenario": "medium",
+      "vehicles": 800,
+      "baseline_decision": "accept",
+      "optimized_decision": "accept",
+      "baseline_delay_s": 30.51615,
+      "optimized_delay_s": 29.7036375,
+      "delay_reduction_pct": 2.6625655595479785,
+      "total_alternatives": 25,
+      "accepted_alternatives": 25,
+      "risk_cases": 5,
+      "status": "passed"
+    },
+    {
+      "scenario": "high",
+      "vehicles": 1200,
+      "baseline_decision": "reject",
+      "optimized_decision": "accept",
+      "baseline_delay_s": 89.499825,
+      "optimized_delay_s": 35.32326666666667,
+      "delay_reduction_pct": 60.532585771350206,
+      "total_alternatives": 25,
+      "accepted_alternatives": 25,
+      "risk_cases": 5,
+      "status": "passed"
+    }
+  ],
+  "total_scenarios": 3,
+  "total_alternatives": 75,
+  "total_accepted_alternatives": 75,
+  "status": "passed"
+}

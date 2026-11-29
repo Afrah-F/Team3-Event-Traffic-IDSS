@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+    <node id="jR1" x="300.00" y="0.00" type="priority" />
+    <node id="jP1" x="277.16" y="114.81" type="priority" />
+    <node id="jR2" x="212.13" y="212.13" type="priority" />
+    <node id="jR3" x="0.00" y="300.00" type="priority" />
+    <node id="jP2" x="-114.81" y="277.16" type="priority" />
+    <node id="jR4" x="-212.13" y="212.13" type="priority" />
+    <node id="jR5" x="-300.00" y="0.00" type="priority" />
+    <node id="jP3" x="-277.16" y="-114.81" type="priority" />
+    <node id="jR6" x="-212.13" y="-212.13" type="priority" />
+    <node id="jR7" x="-0.00" y="-300.00" type="priority" />
+    <node id="jP4" x="114.81" y="-277.16" type="priority" />
+    <node id="jR8" x="212.13" y="-212.13" type="priority" />
+    <node id="gate_R1" x="450.00" y="0.00" type="traffic_light" />
+    <node id="exit_R1" x="570.00" y="0.00" type="dead_end" />
+    <node id="gate_R2" x="318.20" y="318.20" type="traffic_light" />
+    <node id="exit_R2" x="403.05" y="403.05" type="dead_end" />
+    <node id="gate_R3" x="0.00" y="450.00" type="traffic_light" />
+    <node id="exit_R3" x="0.00" y="570.00" type="dead_end" />
+    <node id="gate_R4" x="-318.20" y="318.20" type="traffic_light" />
+    <node id="exit_R4" x="-403.05" y="403.05" type="dead_end" />
+    <node id="gate_R5" x="-450.00" y="0.00" type="traffic_light" />
+    <node id="exit_R5" x="-570.00" y="0.00" type="dead_end" />
+    <node id="gate_R6" x="-318.20" y="-318.20" type="traffic_light" />
+    <node id="exit_R6" x="-403.05" y="-403.05" type="dead_end" />
+    <node id="gate_R7" x="-0.00" y="-450.00" type="traffic_light" />
+    <node id="exit_R7" x="-0.00" y="-570.00" type="dead_end" />
+    <node id="gate_R8" x="318.20" y="-318.20" type="traffic_light" />
+    <node id="exit_R8" x="403.05" y="-403.05" type="dead_end" />
+    <node id="P1_start" x="157.06" y="65.06" type="dead_end" />
+    <node id="P1_gate" x="242.06" y="100.26" type="priority" />
+    <node id="P2_start" x="-65.06" y="157.06" type="dead_end" />
+    <node id="P2_gate" x="-100.26" y="242.06" type="priority" />
+    <node id="P3_start" x="-157.06" y="-65.06" type="dead_end" />
+    <node id="P3_gate" x="-242.06" y="-100.26" type="priority" />
+    <node id="P4_start" x="65.06" y="-157.06" type="dead_end" />
+    <node id="P4_gate" x="100.26" y="-242.06" type="priority" />
+</nodes>

@@ -1,0 +1,485 @@
+[
+  {
+    "metadata": {
+      "scenario_id": "low",
+      "run_id": "098d951fa7f54d0497c86f04505a16ea",
+      "seed": 42,
+      "vehicle_count": 400,
+      "departure_window_s": 1800,
+      "route_capacity": {
+        "R1": 300,
+        "R2": 250,
+        "R3": 250,
+        "R4": 250,
+        "R5": 250,
+        "R6": 250,
+        "R7": 250,
+        "R8": 250
+      },
+      "network_version": "stadium-4lot-8gate-v1",
+      "config_network_version": "draft-network-v0",
+      "assumption_status": "DRAFT - TEAM APPROVAL REQUIRED; NOT MEASURED TRAFFIC DATA",
+      "allocation_source": "baseline_route_weights (largest remainder)",
+      "started_utc": "2026-11-29T00:05:09+00:00",
+      "sumo_version": "Eclipse SUMO sumo 1.28.0",
+      "git_commit": "56d0cbe",
+      "data_source": "REAL SUMO - stadium network"
+    },
+    "result": {
+      "status": "success",
+      "scenario_id": "low",
+      "run_id": "098d951fa7f54d0497c86f04505a16ea",
+      "seed": 42,
+      "allocation_counts": {
+        "R1": 120,
+        "R2": 60,
+        "R3": 48,
+        "R4": 44,
+        "R5": 40,
+        "R6": 36,
+        "R7": 28,
+        "R8": 24
+      },
+      "departed_vehicles": 400,
+      "completed_vehicles": 400,
+      "average_delay_s": 24.2228,
+      "clearance_time_s": 1933.0,
+      "average_travel_time_s": 104.6225,
+      "mean_queue_vehicles": 2.306777030522504,
+      "warnings": []
+    },
+    "details": {
+      "network_version": "stadium-4lot-8gate-v1",
+      "teleports": 0,
+      "collisions": 0,
+      "simulated_until_s": 1933,
+      "max_queue_vehicles": 12,
+      "gate_queue_mean": {
+        "R1": 0.533,
+        "R2": 0.33,
+        "R3": 0.286,
+        "R4": 0.274,
+        "R5": 0.331,
+        "R6": 0.204,
+        "R7": 0.159,
+        "R8": 0.135
+      },
+      "gate_queue_max": {
+        "R1": 4,
+        "R2": 3,
+        "R3": 4,
+        "R4": 3,
+        "R5": 3,
+        "R6": 3,
+        "R7": 2,
+        "R8": 1
+      },
+      "route_file": "simulation/low.rou.xml",
+      "tripinfo_file": "low_tripinfo.xml",
+      "per_gate": {
+        "R1": {
+          "vehicles": 120,
+          "average_delay_s": 22.532,
+          "average_travel_time_s": 101.467,
+          "last_arrival_s": 1932.0
+        },
+        "R2": {
+          "vehicles": 60,
+          "average_delay_s": 24.239,
+          "average_travel_time_s": 107.1,
+          "last_arrival_s": 1883.0
+        },
+        "R3": {
+          "vehicles": 48,
+          "average_delay_s": 23.929,
+          "average_travel_time_s": 100.771,
+          "last_arrival_s": 1811.0
+        },
+        "R4": {
+          "vehicles": 44,
+          "average_delay_s": 25.488,
+          "average_travel_time_s": 112.091,
+          "last_arrival_s": 1813.0
+        },
+        "R5": {
+          "vehicles": 40,
+          "average_delay_s": 28.401,
+          "average_travel_time_s": 109.05,
+          "last_arrival_s": 1870.0
+        },
+        "R6": {
+          "vehicles": 36,
+          "average_delay_s": 24.58,
+          "average_travel_time_s": 101.778,
+          "last_arrival_s": 1873.0
+        },
+        "R7": {
+          "vehicles": 28,
+          "average_delay_s": 24.466,
+          "average_travel_time_s": 107.571,
+          "last_arrival_s": 1811.0
+        },
+        "R8": {
+          "vehicles": 24,
+          "average_delay_s": 23.121,
+          "average_travel_time_s": 101.667,
+          "last_arrival_s": 1872.0
+        }
+      },
+      "per_lot": {
+        "P1": {
+          "vehicles": 100,
+          "average_delay_s": 24.567,
+          "average_travel_time_s": 97.04,
+          "last_arrival_s": 1872.0
+        },
+        "P2": {
+          "vehicles": 100,
+          "average_delay_s": 23.247,
+          "average_travel_time_s": 101.08,
+          "last_arrival_s": 1882.0
+        },
+        "P3": {
+          "vehicles": 100,
+          "average_delay_s": 23.888,
+          "average_travel_time_s": 112.9,
+          "last_arrival_s": 1932.0
+        },
+        "P4": {
+          "vehicles": 100,
+          "average_delay_s": 25.189,
+          "average_travel_time_s": 107.47,
+          "last_arrival_s": 1881.0
+        }
+      },
+      "mean_depart_delay_s": 0.25,
+      "max_depart_delay_s": 0.5,
+      "mean_waiting_time_s": 11.418,
+      "last_departure_s": 1796.0,
+      "route_file_verified_identical": true
+    }
+  },
+  {
+    "metadata": {
+      "scenario_id": "medium",
+      "run_id": "e75c2f27b6a1472292cb72ab57ce45f6",
+      "seed": 42,
+      "vehicle_count": 800,
+      "departure_window_s": 1800,
+      "route_capacity": {
+        "R1": 300,
+        "R2": 250,
+        "R3": 250,
+        "R4": 250,
+        "R5": 250,
+        "R6": 250,
+        "R7": 250,
+        "R8": 250
+      },
+      "network_version": "stadium-4lot-8gate-v1",
+      "config_network_version": "draft-network-v0",
+      "assumption_status": "DRAFT - TEAM APPROVAL REQUIRED; NOT MEASURED TRAFFIC DATA",
+      "allocation_source": "baseline_route_weights (largest remainder)",
+      "started_utc": "2026-11-29T00:05:16+00:00",
+      "sumo_version": "Eclipse SUMO sumo 1.28.0",
+      "git_commit": "56d0cbe",
+      "data_source": "REAL SUMO - stadium network"
+    },
+    "result": {
+      "status": "success",
+      "scenario_id": "medium",
+      "run_id": "e75c2f27b6a1472292cb72ab57ce45f6",
+      "seed": 42,
+      "allocation_counts": {
+        "R1": 240,
+        "R2": 120,
+        "R3": 96,
+        "R4": 88,
+        "R5": 80,
+        "R6": 72,
+        "R7": 56,
+        "R8": 48
+      },
+      "departed_vehicles": 800,
+      "completed_vehicles": 800,
+      "average_delay_s": 30.51615,
+      "clearance_time_s": 1935.0,
+      "average_travel_time_s": 112.57625,
+      "mean_queue_vehicles": 5.7881136950904395,
+      "warnings": []
+    },
+    "details": {
+      "network_version": "stadium-4lot-8gate-v1",
+      "teleports": 0,
+      "collisions": 0,
+      "simulated_until_s": 1935,
+      "max_queue_vehicles": 25,
+      "gate_queue_mean": {
+        "R1": 1.749,
+        "R2": 0.747,
+        "R3": 0.666,
+        "R4": 0.493,
+        "R5": 0.553,
+        "R6": 0.416,
+        "R7": 0.283,
+        "R8": 0.293
+      },
+      "gate_queue_max": {
+        "R1": 12,
+        "R2": 5,
+        "R3": 4,
+        "R4": 7,
+        "R5": 5,
+        "R6": 5,
+        "R7": 3,
+        "R8": 5
+      },
+      "route_file": "simulation/medium.rou.xml",
+      "tripinfo_file": "medium_tripinfo.xml",
+      "per_gate": {
+        "R1": {
+          "vehicles": 240,
+          "average_delay_s": 35.899,
+          "average_travel_time_s": 119.117,
+          "last_arrival_s": 1934.0
+        },
+        "R2": {
+          "vehicles": 120,
+          "average_delay_s": 30.186,
+          "average_travel_time_s": 111.058,
+          "last_arrival_s": 1933.0
+        },
+        "R3": {
+          "vehicles": 96,
+          "average_delay_s": 29.274,
+          "average_travel_time_s": 111.042,
+          "last_arrival_s": 1872.0
+        },
+        "R4": {
+          "vehicles": 88,
+          "average_delay_s": 26.348,
+          "average_travel_time_s": 108.125,
+          "last_arrival_s": 1873.0
+        },
+        "R5": {
+          "vehicles": 80,
+          "average_delay_s": 28.362,
+          "average_travel_time_s": 105.425,
+          "last_arrival_s": 1879.0
+        },
+        "R6": {
+          "vehicles": 72,
+          "average_delay_s": 27.13,
+          "average_travel_time_s": 110.889,
+          "last_arrival_s": 1884.0
+        },
+        "R7": {
+          "vehicles": 56,
+          "average_delay_s": 24.788,
+          "average_travel_time_s": 111.071,
+          "last_arrival_s": 1872.0
+        },
+        "R8": {
+          "vehicles": 48,
+          "average_delay_s": 29.907,
+          "average_travel_time_s": 111.104,
+          "last_arrival_s": 1880.0
+        }
+      },
+      "per_lot": {
+        "P1": {
+          "vehicles": 200,
+          "average_delay_s": 32.967,
+          "average_travel_time_s": 106.995,
+          "last_arrival_s": 1881.0
+        },
+        "P2": {
+          "vehicles": 200,
+          "average_delay_s": 31.017,
+          "average_travel_time_s": 112.82,
+          "last_arrival_s": 1894.0
+        },
+        "P3": {
+          "vehicles": 200,
+          "average_delay_s": 28.573,
+          "average_travel_time_s": 116.915,
+          "last_arrival_s": 1934.0
+        },
+        "P4": {
+          "vehicles": 200,
+          "average_delay_s": 29.509,
+          "average_travel_time_s": 113.575,
+          "last_arrival_s": 1933.0
+        }
+      },
+      "mean_depart_delay_s": 0.375,
+      "max_depart_delay_s": 0.75,
+      "mean_waiting_time_s": 15.204,
+      "last_departure_s": 1798.0,
+      "route_file_verified_identical": true
+    }
+  },
+  {
+    "metadata": {
+      "scenario_id": "high",
+      "run_id": "6c9c3210d1fd48a29a86031043a43d63",
+      "seed": 42,
+      "vehicle_count": 1200,
+      "departure_window_s": 1800,
+      "route_capacity": {
+        "R1": 300,
+        "R2": 250,
+        "R3": 250,
+        "R4": 250,
+        "R5": 250,
+        "R6": 250,
+        "R7": 250,
+        "R8": 250
+      },
+      "network_version": "stadium-4lot-8gate-v1",
+      "config_network_version": "draft-network-v0",
+      "assumption_status": "DRAFT - TEAM APPROVAL REQUIRED; NOT MEASURED TRAFFIC DATA",
+      "allocation_source": "baseline_route_weights (largest remainder)",
+      "started_utc": "2026-11-29T00:05:23+00:00",
+      "sumo_version": "Eclipse SUMO sumo 1.28.0",
+      "git_commit": "56d0cbe",
+      "data_source": "REAL SUMO - stadium network"
+    },
+    "result": {
+      "status": "success",
+      "scenario_id": "high",
+      "run_id": "6c9c3210d1fd48a29a86031043a43d63",
+      "seed": 42,
+      "allocation_counts": {
+        "R1": 360,
+        "R2": 180,
+        "R3": 144,
+        "R4": 132,
+        "R5": 120,
+        "R6": 108,
+        "R7": 84,
+        "R8": 72
+      },
+      "departed_vehicles": 1200,
+      "completed_vehicles": 1200,
+      "average_delay_s": 89.499825,
+      "clearance_time_s": 2252.0,
+      "average_travel_time_s": 171.88666666666666,
+      "mean_queue_vehicles": 31.131882770870337,
+      "warnings": [
+        "R1 allocation 360 exceeds modeled capacity 300 per 1800 s window",
+        "Insertion backlog in parking lots: max departDelay 152 s (not included in timeLoss)"
+      ]
+    },
+    "details": {
+      "network_version": "stadium-4lot-8gate-v1",
+      "teleports": 0,
+      "collisions": 0,
+      "simulated_until_s": 2252,
+      "max_queue_vehicles": 93,
+      "gate_queue_mean": {
+        "R1": 6.24,
+        "R2": 1.187,
+        "R3": 0.963,
+        "R4": 0.914,
+        "R5": 0.784,
+        "R6": 0.572,
+        "R7": 0.436,
+        "R8": 0.452
+      },
+      "gate_queue_max": {
+        "R1": 18,
+        "R2": 10,
+        "R3": 9,
+        "R4": 6,
+        "R5": 7,
+        "R6": 5,
+        "R7": 5,
+        "R8": 6
+      },
+      "route_file": "simulation/high.rou.xml",
+      "tripinfo_file": "high_tripinfo.xml",
+      "per_gate": {
+        "R1": {
+          "vehicles": 360,
+          "average_delay_s": 186.273,
+          "average_travel_time_s": 269.047,
+          "last_arrival_s": 2251.0
+        },
+        "R2": {
+          "vehicles": 180,
+          "average_delay_s": 56.316,
+          "average_travel_time_s": 136.506,
+          "last_arrival_s": 2122.0
+        },
+        "R3": {
+          "vehicles": 144,
+          "average_delay_s": 37.546,
+          "average_travel_time_s": 120.562,
+          "last_arrival_s": 1881.0
+        },
+        "R4": {
+          "vehicles": 132,
+          "average_delay_s": 34.974,
+          "average_travel_time_s": 116.258,
+          "last_arrival_s": 1933.0
+        },
+        "R5": {
+          "vehicles": 120,
+          "average_delay_s": 35.27,
+          "average_travel_time_s": 118.375,
+          "last_arrival_s": 1881.0
+        },
+        "R6": {
+          "vehicles": 108,
+          "average_delay_s": 60.871,
+          "average_travel_time_s": 148.787,
+          "last_arrival_s": 2056.0
+        },
+        "R7": {
+          "vehicles": 84,
+          "average_delay_s": 54.153,
+          "average_travel_time_s": 134.119,
+          "last_arrival_s": 2056.0
+        },
+        "R8": {
+          "vehicles": 72,
+          "average_delay_s": 67.032,
+          "average_travel_time_s": 147.069,
+          "last_arrival_s": 2051.0
+        }
+      },
+      "per_lot": {
+        "P1": {
+          "vehicles": 300,
+          "average_delay_s": 116.548,
+          "average_travel_time_s": 191.627,
+          "last_arrival_s": 2124.0
+        },
+        "P2": {
+          "vehicles": 300,
+          "average_delay_s": 141.573,
+          "average_travel_time_s": 221.74,
+          "last_arrival_s": 2251.0
+        },
+        "P3": {
+          "vehicles": 300,
+          "average_delay_s": 54.287,
+          "average_travel_time_s": 145.12,
+          "last_arrival_s": 2122.0
+        },
+        "P4": {
+          "vehicles": 300,
+          "average_delay_s": 45.591,
+          "average_travel_time_s": 129.06,
+          "last_arrival_s": 1994.0
+        }
+      },
+      "mean_depart_delay_s": 2.546,
+      "max_depart_delay_s": 152.0,
+      "mean_waiting_time_s": 60.686,
+      "last_departure_s": 1841.0,
+      "route_file_verified_identical": true
+    }
+  }
+]
