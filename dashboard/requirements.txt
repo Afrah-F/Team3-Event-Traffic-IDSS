@@ -1,0 +1,4 @@
+streamlit>=1.67
+pandas>=3.1
+plotly>=6.0
+-r ../optimization/requirements.txt
