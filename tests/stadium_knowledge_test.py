@@ -62,7 +62,6 @@ def test_scenario(scenario):
     explanation = explain_recommendation(
         baseline,
         optimized,
-        tolerance_s=0.01,
     )
 
     print(json.dumps(explanation, indent=2))
@@ -109,7 +108,6 @@ def test_scenario(scenario):
         candidate_explanation = explain_recommendation(
             baseline,
             candidate,
-            tolerance_s=0.01,
         )
 
         alternatives.append({
