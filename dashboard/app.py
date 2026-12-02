@@ -12,8 +12,7 @@ import services as svc  # noqa: E402
 from services import DashboardDataError, ROUTE_IDS  # noqa: E402
 
 DARK, GREEN, GREY = "#0f3d2e", "#2e7d4f", "#b8c4bc"
-NAV = {"Dashboard": "🏠", "Simulation": "🧪", "Optimization": "📈",
-       "Knowledge Base": "📘", "Results": "📊", "Reports": "📄"}
+NAV = ["Dashboard", "Simulation", "Optimization", "Knowledge Base", "Reports"]
 
 st.set_page_config(page_title="Event Traffic Management IDSS", layout="wide")
 st.markdown(f"""
@@ -72,14 +71,10 @@ ss.setdefault("running", False)
 # Sidebar: navigation + scenario selection (BEFORE loading data)
 # ----------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown("## 🚗 IDSS")
-    page = st.radio("Navigation", list(NAV), format_func=lambda p: f"{NAV[p]}  {p}",
-                    label_visibility="collapsed")
-    st.markdown("---")
-    scenario = st.selectbox("Event scenario (saved results)", list(svc.SCENARIOS), index=1)
-    options = ["Saved pilot results"] + (["Latest live run"] if ss.live_run else [])
-    source = st.radio("Active results", options)
-    st.caption("Saved results are recorded pilot runs, not live simulations.")
+    st.markdown("## IDSS")
+    page = st.radio("Navigation", NAV, label_visibility="collapsed")
+scenario = ss.get("active_scenario", "medium")
+source = "Latest live run" if ss.live_run else "Saved pilot results"
 
 # ----------------------------------------------------------------------------
 # Load the active run (clear error, never a silent fallback)
@@ -87,6 +82,8 @@ with st.sidebar:
 try:
     if source == "Latest live run" and ss.live_run:
         run = ss.live_run
+    elif ss.get("live_config") is not None:
+        run = None
     else:
         run = cached_saved(scenario, svc.file_version(scenario))
 except DashboardDataError as error:
@@ -96,17 +93,19 @@ except Exception as error:  # unexpected file format etc.
     st.error(f"Unexpected problem while loading results ({type(error).__name__}): {error}")
     st.stop()
 
-recommended_id = next(a["alternative_id"] for a in run["alternatives"] if a["is_recommended"])
-selected_id = ss.selected.get(run["key"], recommended_id)
-selected_alt = svc.find_alternative(run, selected_id)
-base, opt = run["baseline"], run["optimized"]
-
+if run is not None:
+    recommended_id = next(a["alternative_id"] for a in run["alternatives"] if a["is_recommended"])
+    selected_id = ss.selected.get(run["key"], recommended_id)
+    selected_alt = svc.find_alternative(run, selected_id)
+    base, opt = run["baseline"], run["optimized"]
 st.markdown('<p class="main-title">Event Traffic Management IDSS</p>', unsafe_allow_html=True)
-st.markdown('<p class="sub-title">Intelligent Decision Support System for Post-Event Traffic</p>',
-            unsafe_allow_html=True)
-st.caption(f"**{run['label']}** · scenario: {run['scenario']} ({run['vehicle_count']:,} vehicles) · "
-           f"seed {run['seed']} · network {run['network_version']} · {run['data_source']}")
-
+if run is not None:
+    st.caption(f"{run['label']} | {run['scenario']} | {run['vehicle_count']} vehicles | Max vehicle speed: {run['config'].vehicle_speed_kmh:.1f} km/h")
+else:
+    st.caption("New baseline ready. Run Optimization to generate alternatives.")
+if run is None and page not in ("Simulation", "Optimization"):
+    st.info("Run Optimization for the current simulation first.")
+    st.stop()
 
 # ----------------------------------------------------------------------------
 # Reusable pieces
@@ -190,7 +189,7 @@ def risk_panel(alt):
                      "Demand": c["demand_vehicles"], "Details": "; ".join(over) or "-",
                      "Assumption": c["assumption"]})
         if over:
-            flagged.append(f"**{c['scenario']}** → " + "; ".join(over))
+            flagged.append(f"**{c['scenario']}** -> " + "; ".join(over))
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     for f in flagged:
         st.warning(f)
@@ -209,9 +208,9 @@ if page == "Dashboard":
             st.caption(f"Schematic and illustrative (not to scale). Showing plan {selected_id}"
                        f"{' (algorithm recommendation)' if selected_id == recommended_id else ' (your selection)'}. "
                        "Colors and directions come from simulation/route_mapping.json. "
-                       "Use the Simulation/Results pages for the actual SUMO GUI replay.")
+                       "Use the Simulation/Optimization pages for the actual SUMO GUI replay.")
     with right:
-        with card("Recommended Distribution (IDSS)"):
+        with card("Selected Distribution (IDSS)"):
             alloc = selected_alt["simulation"]["allocation_counts"]
             total = sum(alloc.values())
             dist = pd.DataFrame({"Route": ROUTE_IDS, "Assigned vehicles": [alloc[r] for r in ROUTE_IDS],
@@ -223,7 +222,7 @@ if page == "Dashboard":
             steps = ["Input", "Simulate<br>SUMO + TraCI", "Optimize<br>Hill Climbing",
                      "Recommend<br>R1 - R8", "Support<br>Traffic manager"]
             st.markdown('<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
-                        + "<span>→</span>".join(f'<div class="step">{s}</div>' for s in steps) + "</div>",
+                        + "<span>-></span>".join(f'<div class="step">{s}</div>' for s in steps) + "</div>",
                         unsafe_allow_html=True)
     with card("Before vs. after (baseline vs. recommended plan)"):
         kpi_block(base, opt)
@@ -233,9 +232,9 @@ if page == "Dashboard":
                    f"**{run['baseline_inference']['decision'].upper()}**.")
     with card("Average delay by gate: baseline vs. optimized"):
         bg, og = run["baseline_details"]["per_gate"], run["optimized_details"]["per_gate"]
-        fig = go.Figure([go.Bar(name="Baseline", x=ROUTE_IDS, y=[bg[r]["average_delay_s"] for r in ROUTE_IDS],
+        fig = go.Figure([go.Bar(name="Baseline", x=ROUTE_IDS, y=[bg.get(r, {}).get("average_delay_s") for r in ROUTE_IDS],
                                 marker_color=GREY),
-                         go.Bar(name="Optimized", x=ROUTE_IDS, y=[og[r]["average_delay_s"] for r in ROUTE_IDS],
+                         go.Bar(name="Optimized", x=ROUTE_IDS, y=[og.get(r, {}).get("average_delay_s") for r in ROUTE_IDS],
                                 marker_color=GREEN)])
         fig.update_layout(barmode="group", height=300, margin=dict(l=0, r=0, t=10, b=0),
                           yaxis_title="Average delay (s)", paper_bgcolor="rgba(0,0,0,0)")
@@ -249,23 +248,25 @@ elif page == "Simulation":
     with card("Scenario configuration"):
         with st.form("sim_form"):
             c1, c2, c3 = st.columns(3)
-            f_scen = c1.selectbox("Scenario", list(svc.SCENARIOS), index=list(svc.SCENARIOS).index(scenario))
-            f_seed = c2.number_input("Random seed", min_value=0, value=42, step=1)
+            f_scen = c1.selectbox("Scenario", list(svc.SCENARIOS), index=list(svc.SCENARIOS).index(scenario), format_func=lambda x: {"low": "Low (1-400 vehicles)", "medium": "Medium (401-800 vehicles)", "high": "High (801-1200 vehicles)"}[x])
+            f_speed = c2.number_input("Vehicle Speed (km/h)", min_value=5.0, max_value=120.0, value=40.0, step=5.0, help="Maximum vehicle speed; road limits and traffic still apply.")
             f_custom = c3.number_input("Custom vehicle count (0 = use scenario)", min_value=0, value=0, step=50)
             st.caption("Departure window (1800 s) and route capacities come from config/scenarios.json. "
                        "Capacities are modeled assumptions; changing them does not change physical signal throughput.")
-            go_sim = st.form_submit_button("▶ Run Simulation (baseline only)", disabled=not ok or ss.running)
+            go_sim = st.form_submit_button(" Run Simulation (baseline only)", disabled=not ok or ss.running)
         if not ok:
             st.warning(f"Live simulation is disabled: {why} Saved results still work on every page.")
         if go_sim:
             ss.running = True
+            ss.live_run = None
             ss.live_baseline = None
             ss.live_config = None
             try:
-                config = svc.build_config(f_scen, int(f_seed), int(f_custom) or None)
+                config = svc.build_config(f_scen, 42, int(f_custom) or None, float(f_speed))
                 with st.spinner("Running SUMO baseline (about 10-60 seconds)..."):
                     ss.live_baseline = {"config": config, **svc.run_live_baseline(config)}
                 ss.live_config = config
+                ss.active_scenario = f_scen
                 st.success("Baseline finished.")
             except DashboardDataError as error:
                 st.error(str(error))
@@ -278,7 +279,7 @@ elif page == "Simulation":
     if lb:
         with card("Live baseline result"):
             r = lb["result"]
-            st.caption(f"Scenario {lb['config'].scenario_id}, {lb['config'].vehicle_count} vehicles, seed {lb['config'].seed}")
+            st.caption(f"Scenario {lb['config'].scenario_id}, {lb['config'].vehicle_count} vehicles, max speed {lb['config'].vehicle_speed_kmh:g} km/h")
             c = st.columns(5)
             c[0].metric("Average delay", fmt(r.average_delay_s, "s"))
             c[1].metric("Travel time", fmt(r.average_travel_time_s, "s"))
@@ -291,9 +292,12 @@ elif page == "Simulation":
                 + " ".join(inf["warnings"]))
             for w in r.warnings:
                 st.warning(w)
-    with card("Saved baseline (selected scenario)"):
-        st.caption(f"Recorded results for **{scenario}**: delay {fmt(cached_saved(scenario, svc.file_version(scenario))['baseline']['average_delay_s'], 's')}")
-        replay_panel(f"baseline {scenario}", lambda: svc.replay_config(cached_saved(scenario, svc.file_version(scenario)), "baseline"))
+    if lb:
+        with card("SUMO baseline replay"):
+            replay_run = {"source": "live", "scenario": lb["config"].scenario_id,
+                          "key": "baseline_" + lb["result"].run_id, "config": lb["config"],
+                          "seed": lb["config"].seed, "baseline": lb["result"].to_dict()}
+            replay_panel("current baseline", lambda: svc.replay_config(replay_run, "baseline"))
 
 # ============================================================================
 # PAGE: Optimization
@@ -304,23 +308,22 @@ elif page == "Optimization":
         st.write("Searches for a vehicle distribution that minimizes the average delay. "
                  "Step size is 5% of demand, with at most 5 iterations and 25 SUMO evaluations. "
                  "It does not guarantee a global optimum.")
-        st.caption(f"Active results: {run['evaluations']} evaluations, {run['iterations']} iteration(s). "
-                   f"Stop reason: {run['stop_reason']}.")
+        if run is not None:
+            st.caption(f"Active results: {run['evaluations']} evaluations.")
         cfg = ss.get("live_config")
         if cfg:
             st.info(f"Live configuration (set on the Simulation page): {cfg.scenario_id}, "
-                    f"{cfg.vehicle_count} vehicles, seed {cfg.seed}.")
+                    f"{cfg.vehicle_count} vehicles, max speed {cfg.vehicle_speed_kmh:g} km/h.")
         else:
             st.info("Live configuration: no live setup yet. Using the saved scenario's configuration.")
         if not ok:
             st.warning(f"Live optimization is disabled: {why}")
-        if st.button("▶ Run Optimization (live, several minutes)", disabled=not ok or ss.running):
+        if st.button(" Run Optimization (live, several minutes)", disabled=not ok or ss.running or cfg is None):
             ss.running = True
             try:
                 config = cfg or svc.build_config(scenario, 42, None)
                 folder = svc.new_run_folder(config)
-                prog, log = st.progress(0.0), st.empty()
-                rows = []
+                prog = st.progress(0.0)
                 with st.status("Running baseline in SUMO...", expanded=True) as status:
                     lb = ss.live_baseline
                     if lb and lb["config"] == config:
@@ -332,15 +335,13 @@ elif page == "Optimization":
                     status.update(label="Running Hill Climbing (real SUMO evaluations)...")
 
                     def on_eval(n, alloc, res):
-                        rows.append({"Evaluation": n, "Status": res.status, "Delay (s)": res.average_delay_s,
-                                     "Clearance (s)": res.clearance_time_s})
                         prog.progress(min(n / 25, 1.0))
-                        log.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
                     result = svc.run_live_optimization(config, baseline, folder, on_eval)
                     status.update(label="Optimization finished", state="complete")
                 ss.live_run = result
-                st.success(f"Done: {result['evaluations']} real evaluations. Choose 'Latest live run' in the sidebar.")
+                ss.running = False
+                st.rerun()
             except DashboardDataError as error:
                 st.error(str(error))
             except Exception as error:
@@ -348,21 +349,9 @@ elif page == "Optimization":
             finally:
                 ss.running = False
 
-    with card("Search progress"):
-        trace = [t for t in run["trace"] if "evaluation" in t and t.get("average_delay_s") is not None]
-        if trace:
-            ys = [t["average_delay_s"] for t in trace]
-            best_so_far = [min(ys[:i + 1]) for i in range(len(ys))]
-            fig = go.Figure([go.Scatter(x=[t["evaluation"] for t in trace], y=ys, mode="markers", name="Evaluated",
-                                        marker_color=GREY),
-                             go.Scatter(x=[t["evaluation"] for t in trace], y=best_so_far, name="Best so far",
-                                        line_color=GREEN)])
-            fig.update_layout(height=280, margin=dict(l=0, r=0, t=10, b=0), xaxis_title="Evaluation",
-                              yaxis_title="Average delay (s)", paper_bgcolor="rgba(0,0,0,0)")
-            st.plotly_chart(fig, width="stretch")
-        else:
-            st.info("No search trace available for this run.")
-
+    if run is None:
+        st.info("Run optimization to display alternatives.")
+        st.stop()
     table = svc.alternatives_table(run)
     with card("Alternatives"):
         f1, f2 = st.columns(2)
@@ -418,6 +407,23 @@ elif page == "Optimization":
                           paper_bgcolor="rgba(0,0,0,0)")
         st.plotly_chart(fig, width="stretch")
 
+    with card("Replay"):
+        replay_panel(f"optimized plan {selected_id}",
+                     lambda: svc.replay_config(run, "optimized", selected_id))
+
+    with card("Before / after (active run)"):
+        kpi_block(base, opt)
+        st.dataframe(metric_rows(base, opt, run["baseline_details"], run["optimized_details"]),
+                     hide_index=True, width="stretch")
+        clr = opt["clearance_time_s"] - base["clearance_time_s"]
+        if clr > 0:
+            st.warning(f"Clearance time increases by {clr:.0f} s while average delay improves.")
+        st.caption(f"{run['label']}. Average delay excludes insertion delay (reported separately).")
+    with card("Parking lots (optimized run)"):
+        lots = run["optimized_details"].get("per_lot", {})
+        if lots:
+            st.dataframe(pd.DataFrame(lots).T.reset_index(names="Lot"), hide_index=True, width="stretch")
+
 # ============================================================================
 # PAGE: Knowledge Base
 # ============================================================================
@@ -433,7 +439,7 @@ elif page == "Knowledge Base":
             st.markdown(f"**Summary:** {expl.get('summary', '-')}")
             st.markdown("**Fired rules:** " + (", ".join(inf["fired_rule_ids"]) or "none"))
             for step in inf["inference_trace"]:
-                st.markdown(f"- `{step['rule_id']}`: if {', '.join(step['if_facts'])} → **{step['then_fact']}**  \n"
+                st.markdown(f"- `{step['rule_id']}`: if {', '.join(step['if_facts'])} -> **{step['then_fact']}**  \n"
                             f"  {step['explanation']}")
             if expl.get("route_shifts"):
                 shifts = pd.DataFrame(expl["route_shifts"]).T.reset_index(names="Route")
@@ -452,31 +458,6 @@ elif page == "Knowledge Base":
             risk_panel(selected_alt)
 
 # ============================================================================
-# PAGE: Results
-# ============================================================================
-elif page == "Results":
-    with card("Before / after (active run)"):
-        kpi_block(base, opt)
-        st.dataframe(metric_rows(base, opt, run["baseline_details"], run["optimized_details"]),
-                     hide_index=True, width="stretch")
-        clr = opt["clearance_time_s"] - base["clearance_time_s"]
-        if clr > 0:
-            st.warning(f"Clearance time increases by {clr:.0f} s while average delay improves.")
-        st.caption(f"{run['label']}. Average delay excludes insertion delay (reported separately).")
-    with card("Parking lots (optimized run)"):
-        lots = run["optimized_details"].get("per_lot", {})
-        if lots:
-            st.dataframe(pd.DataFrame(lots).T.reset_index(names="Lot"), hide_index=True, width="stretch")
-    with card("All saved scenarios"):
-        summary = cached_summary(max(svc.file_version(s) for s in svc.SCENARIOS))
-        st.dataframe(summary.round(2), hide_index=True, width="stretch")
-        st.caption("Pilot: modeled traffic, one seed, limited search budget. Most of the high-demand improvement "
-                   "comes from replacing the infeasible baseline with a feasible starting plan.")
-    with card("Replay"):
-        replay_panel(f"optimized plan {selected_id}",
-                     lambda: svc.replay_config(run, "optimized", selected_id))
-
-# ============================================================================
 # PAGE: Reports
 # ============================================================================
 elif page == "Reports":
@@ -484,13 +465,6 @@ elif page == "Reports":
         st.write(f"Active run: **{run['scenario']}**, seed {run['seed']}, network {run['network_version']}, "
                  f"selected plan **{selected_id}**.")
         plan = svc.export_selected_plan(run, selected_id)
-        c1, c2, c3 = st.columns(3)
-        c1.download_button("⬇ Selected plan (JSON)", json.dumps(plan, indent=2),
-                           f"selected_plan_{run['scenario']}_{selected_id}.json", "application/json")
-        c2.download_button("⬇ All alternatives (CSV)", svc.alternatives_table(run).to_csv(index=False),
-                           f"alternatives_{run['scenario']}.csv", "text/csv")
-        c3.download_button("⬇ Baseline vs. optimized (JSON)", json.dumps(svc.export_comparison(run), indent=2),
-                           f"comparison_{run['scenario']}.json", "application/json")
-        st.json(plan, expanded=False)
-        if plan["warnings"]:
-            st.warning("Warnings included in the export: " + " | ".join(plan["warnings"]))
+        st.download_button("Download Excel Report", svc.export_excel(run, selected_id),
+                           f"traffic_report_{run['scenario']}_{selected_id}.xlsx",
+                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

@@ -29,8 +29,11 @@ class SimulationConfig:
     departure_window_s: float
     seed: int
     network_version: str
+    vehicle_speed_kmh: float = 119.988
 
     def __post_init__(self) -> None:
+        if not 5 <= self.vehicle_speed_kmh <= 120:
+            raise ValueError("Vehicle speed must be between 5 and 120 km/h")
         if self.scenario_id not in SCENARIOS:
             raise ValueError("Unknown scenario_id")
         _nonnegative_int(self.vehicle_count, "vehicle_count")

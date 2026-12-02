@@ -253,7 +253,7 @@ def sumo_available() -> tuple[bool, str]:
     return True, "SUMO is available."
 
 
-def build_config(scenario: str, seed: int, custom_vehicles: int | None) -> SimulationConfig:
+def build_config(scenario: str, seed: int, custom_vehicles: int | None, vehicle_speed_kmh: float = 119.988) -> SimulationConfig:
     """Config from the shared scenario file; custom demand uses scenario_id='custom'."""
     from simulation import stadium_sim as sim
     if type(seed) is not int or seed < 0:
@@ -276,7 +276,7 @@ def build_config(scenario: str, seed: int, custom_vehicles: int | None) -> Simul
     return SimulationConfig(
         scenario_id=scenario_id, vehicle_count=count, route_capacity=capacity,
         departure_window_s=shared["departure_window_s"], seed=seed,
-        network_version=mapping["network_version"])
+        network_version=mapping["network_version"], vehicle_speed_kmh=vehicle_speed_kmh)
 
 
 def new_run_folder(config: SimulationConfig) -> Path:
@@ -383,14 +383,6 @@ def replay_config(run: dict, which: str, alt_id: str | None = None) -> Path:
     """Return a .sumocfg for 'baseline', 'optimized' or a chosen alternative."""
     from simulation import stadium_sim as sim
     scenario = run["scenario"]
-    if which == "baseline" and run["source"] == "saved":
-        path = ROOT / "simulation" / f"{scenario}.sumocfg"
-        if path.is_file():
-            return path
-    if which == "optimized" and run["source"] == "saved":
-        path = saved_folder(scenario) / "optimized" / "optimized.sumocfg"
-        if path.is_file() and (alt_id is None or find_alternative(run, alt_id)["is_recommended"]):
-            return path
     if which == "baseline":
         allocation = run["baseline"]["allocation_counts"]
         name = "baseline"
@@ -454,3 +446,21 @@ def export_comparison(run: dict) -> dict:
         "baseline_decision": run["baseline_inference"]["decision"],
         "evaluations": run["evaluations"], "stop_reason": run["stop_reason"],
     }
+
+
+def export_excel(run, alt_id):
+    from io import BytesIO
+    plan = export_selected_plan(run, alt_id)
+    risk = risk_for(run, find_alternative(run, alt_id))
+    summary = [{"Metric": label, "Baseline": run["baseline"][key], "Optimized": run["optimized"][key]} for key, label, *_ in METRICS]
+    metadata = {"scenario": run["scenario"], "vehicles": run["vehicle_count"], "vehicle_speed_kmh": run["config"].vehicle_speed_kmh, "seed": run["seed"], "source": run["label"], "selected_plan": alt_id}
+    def flatten(d):
+        return {k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in d.items()}
+    output = BytesIO()
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        pd.DataFrame([metadata]).to_excel(writer, sheet_name="Summary", index=False)
+        pd.DataFrame(summary).to_excel(writer, sheet_name="Summary", index=False, startrow=3)
+        alternatives_table(run).to_excel(writer, sheet_name="Alternatives", index=False)
+        pd.DataFrame([flatten(plan)]).to_excel(writer, sheet_name="Selected Plan", index=False)
+        pd.DataFrame([flatten(c) for c in risk.get("cases", [])] or [flatten(risk)]).to_excel(writer, sheet_name="Risk Analysis", index=False)
+    return output.getvalue()

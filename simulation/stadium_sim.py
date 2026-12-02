@@ -151,7 +151,7 @@ def write_route_file(config: SimulationConfig, allocation: dict[str, int], seed:
         f" scenario={config.scenario_id} vehicles={config.vehicle_count} "
         f"window={config.departure_window_s:g}s seed={seed} network={config.network_version} "
         f"allocation={json.dumps(allocation)} "))
-    ET.SubElement(root, "vType", VTYPE)
+    ET.SubElement(root, "vType", {**VTYPE, "maxSpeed": f"{config.vehicle_speed_kmh / 3.6:.6f}"})
     for route in ROUTE_IDS:
         for lot in LOTS:
             ET.SubElement(root, "route", id=f"{lot}_{route}",
