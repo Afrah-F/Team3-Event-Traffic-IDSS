@@ -1,4 +1,3 @@
-
 """Evidence-based explanation of baseline vs optimized simulation results.
 
 Compares alternatives and explains trade-offs; does not infer causality.
@@ -12,10 +11,8 @@ def _good_metric(value):
 
 
 def explain_recommendation(baseline: SimulationResult,
-                           optimized: SimulationResult,
-                           tolerance_s: float = 0.01) -> dict:
-    if not _good_metric(tolerance_s):
-        raise ValueError("tolerance_s must be nonnegative and finite")
+                           optimized: SimulationResult) -> dict:
+    """Compare valid simulations by average delay with no arbitrary tolerance."""
     warnings = []
     for label, result in (("Baseline", baseline), ("Optimized", optimized)):
         if result.status != "success":
@@ -52,24 +49,18 @@ def explain_recommendation(baseline: SimulationResult,
             and _good_metric(optimized.clearance_time_s)):
         clearance_delta = optimized.clearance_time_s - baseline.clearance_time_s
 
-    if delta < -tolerance_s:
+    # Average delay is the team's optimization objective. Any numerical
+    # reduction counts as a reduction; no arbitrary one-second threshold.
+    # Clearance time is disclosed as a secondary trade-off, not a tie-breaker.
+    if delta < 0:
         choice = "optimized"
-        summary = f"Optimized run had {-delta:.2f} s lower measured average delay."
-    elif delta > tolerance_s:
+        summary = f"Selected plan has {-delta:.2f} s lower measured average delay."
+    elif delta > 0:
         choice = "baseline"
-        summary = f"Optimized run had {delta:.2f} s higher measured average delay."
-    elif clearance_delta is None:
-        choice = "review"
-        summary = "Average delays were similar and clearance comparison is unavailable."
-    elif clearance_delta < 0:
-        choice = "optimized"
-        summary = "Average delays were similar; optimized run had shorter clearance time."
-    elif clearance_delta > 0:
-        choice = "baseline"
-        summary = "Average delays were similar; baseline run had shorter clearance time."
+        summary = f"Selected plan has {delta:.2f} s higher measured average delay."
     else:
         choice = "review"
-        summary = "Average delay and clearance time did not distinguish the runs."
+        summary = "Both plans have equal measured average delay."
 
     if clearance_delta is not None and delta * clearance_delta < 0:
         warnings.append("Average delay and clearance time move in opposite directions (trade-off).")
@@ -80,4 +71,3 @@ def explain_recommendation(baseline: SimulationResult,
                            "delay_change_pct": 100 * delta / old if old > 0 else None,
                            "clearance_change_s": clearance_delta},
             "route_shifts": shifts, "warnings": warnings}
-
