@@ -102,6 +102,32 @@ class TestExplain(unittest.TestCase):
         report = explain_recommendation(make_result(), make_result(scenario="high"))
         self.assertEqual(report["recommendation"], "review")
 
+    def test_small_improvement_below_one_second_counts(self):
+        report = explain_recommendation(
+            make_result(delay=36.13, clearance=1200),
+            make_result(delay=35.32, clearance=1205),
+        )
+        self.assertEqual(report["recommendation"], "optimized")
+        self.assertAlmostEqual(report["comparison"]["delay_change_s"], -0.81)
+        self.assertIn("0.81", report["summary"])
+        self.assertTrue(any("trade-off" in warning.lower()
+                            for warning in report["warnings"]))
+
+    def test_small_worsening_below_one_second_counts(self):
+        report = explain_recommendation(
+            make_result(delay=35.32),
+            make_result(delay=36.13),
+        )
+        self.assertEqual(report["recommendation"], "baseline")
+
+    def test_equal_delay_has_no_arbitrary_clearance_tiebreak(self):
+        report = explain_recommendation(
+            make_result(delay=35.32, clearance=1300),
+            make_result(delay=35.32, clearance=1100),
+        )
+        self.assertEqual(report["recommendation"], "review")
+        self.assertEqual(report["comparison"]["delay_change_s"], 0)
+
 
 class TestRisk(unittest.TestCase):
     def test_default_five_sensitivity_cases(self):

@@ -438,38 +438,15 @@ elif page == "Optimization":
 # PAGE: Knowledge Base
 # ============================================================================
 elif page == "Knowledge Base":
-    st.info(f"Showing plan **{selected_id}**. Change it on the Optimization page.")
-    inf, expl = selected_alt["inference"], selected_alt["explanation"]
-    c1, c2 = st.columns(2)
-    with c1:
-        with card("Explanation (Why?)"):
-            dec = inf["decision"]
-            (st.success if dec == "accept" else st.error if dec == "reject" else st.warning)(
-                f"Knowledge decision: **{dec.upper()}**")
-            st.markdown(f"**Summary:** {expl.get('summary', '-')}")
-            st.markdown("**Fired rules:** " + (", ".join(inf["fired_rule_ids"]) or "none"))
-            for step in inf["inference_trace"]:
-                st.markdown(f"- `{step['rule_id']}`: if {', '.join(step['if_facts'])} -> **{step['then_fact']}**  \n"
-                            f"  {step['explanation']}")
-            if expl.get("route_shifts"):
-                shifts = pd.DataFrame(expl["route_shifts"]).T.reset_index(names="Route")
-                st.dataframe(shifts, hide_index=True, width="stretch")
-            for w in inf["warnings"] + expl.get("warnings", []) + selected_alt["simulation"]["warnings"]:
-                st.warning(w)
-    with c2:
-        with card("Baseline decision"):
-            bi = run["baseline_inference"]
-            (st.error if bi["decision"] == "reject" else st.success)(f"Baseline: **{bi['decision'].upper()}**")
-            for step in bi["inference_trace"]:
-                st.markdown(f"- `{step['rule_id']}`: {step['explanation']}")
-            if run["scenario"] == "high" and bi["decision"] == "reject":
-                st.caption("The high-demand baseline exceeds modeled R1 capacity, so the search starts from a feasible plan.")
-        with card("Risk analysis (selected plan, 5 sensitivity cases)"):
-            risk_panel(selected_alt)
+    from knowledge.knowledge_page import render_knowledge_page
+    from shared.schema import SimulationResult
+    render_knowledge_page(
+        config=run["config"],
+        baseline_result=SimulationResult(**run["baseline"]),
+        selected_result=SimulationResult(**selected_alt["simulation"]),
+        plan_name=selected_id,
+    )
 
-# ============================================================================
-# PAGE: Reports
-# ============================================================================
 elif page == "Reports":
     with card("Downloads"):
         st.write(f"Active run: **{run['scenario']}**, seed {run['seed']}, network {run['network_version']}, "

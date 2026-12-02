@@ -150,6 +150,7 @@ def load_saved_run(scenario: str) -> dict:
         departure_window_s=shared["departure_window_s"], seed=shared["seed"],
         network_version=mapping["network_version"])
 
+    from knowledge.explain import explain_recommendation
     alternatives = []
     for item in knowledge["alternatives"]:
         alternatives.append({
@@ -157,7 +158,7 @@ def load_saved_run(scenario: str) -> dict:
             "is_recommended": bool(item["is_recommended"]),
             "simulation": item["simulation"],
             "inference": item["inference"],
-            "explanation": item["explanation"],
+            "explanation": explain_recommendation(SimulationResult(**base), SimulationResult(**item["simulation"])),
         })
     return {
         "source": "saved", "label": SAVED_LABEL, "key": f"saved:{scenario}",
@@ -170,7 +171,7 @@ def load_saved_run(scenario: str) -> dict:
         "alternatives": alternatives, "trace": trace,
         "evaluations": results["evaluations"], "iterations": results["iterations"],
         "stop_reason": results["stop_reason"], "data_source": results["data_source"],
-        "recommended_explanation": knowledge["explanation"],
+        "recommended_explanation": explain_recommendation(SimulationResult(**base), SimulationResult(**opt)),
         "folder": folder.relative_to(ROOT).as_posix(),
     }
 
@@ -352,7 +353,7 @@ def run_live_optimization(config: SimulationConfig, baseline: dict, folder: Path
             "alternative_id": f"Option_{index}", "is_recommended": is_best,
             "simulation": alt.to_dict(),
             "inference": evaluate_facts(config, alt.allocation_counts, alt),
-            "explanation": explain_recommendation(baseline["result"], alt, tolerance_s=0.01),
+            "explanation": explain_recommendation(baseline["result"], alt),
         })
     return {
         "source": "live", "label": LIVE_LABEL, "key": f"live:{folder.name}",
