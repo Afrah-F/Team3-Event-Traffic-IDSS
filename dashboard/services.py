@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 from shared.schema import ROUTE_IDS, SimulationConfig, SimulationResult  # noqa: E402
 
 SCENARIOS = ("low", "medium", "high")
+MAX_EVALUATIONS = 15
 LIVE_DIR = ROOT / "live_runs"  # git-ignored; never overwrites committed pilot results
 SAVED_LABEL = "Recorded pilot results (saved, not live)"
 LIVE_LABEL = "Live run (executed in SUMO from this dashboard)"
@@ -327,7 +328,7 @@ def run_live_optimization(config: SimulationConfig, baseline: dict, folder: Path
         config=config, evaluator=evaluator,
         initial_allocation=allocation if is_feasible(config, allocation) else None,
         step_size=max(1, round(config.vehicle_count * 0.05)),
-        max_iterations=5, max_evaluations=25)
+        max_iterations=5, max_evaluations=MAX_EVALUATIONS)
 
     best_alloc = found.best_allocation
     verified, opt_details = sim.run_simulation(

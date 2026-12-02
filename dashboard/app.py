@@ -250,7 +250,7 @@ elif page == "Simulation":
             c1, c2, c3 = st.columns(3)
             f_scen = c1.selectbox("Scenario", list(svc.SCENARIOS), index=list(svc.SCENARIOS).index(scenario), format_func=lambda x: {"low": "Low (1-400 vehicles)", "medium": "Medium (401-800 vehicles)", "high": "High (801-1200 vehicles)"}[x])
             f_speed = c2.number_input("Vehicle Speed (km/h)", min_value=5.0, max_value=120.0, value=40.0, step=5.0, help="Maximum vehicle speed; road limits and traffic still apply.")
-            f_custom = c3.number_input("Custom vehicle count (0 = use scenario)", min_value=0, value=0, step=50)
+            f_custom = c3.number_input("Number of Vehicles (0 = use scenario)", min_value=0, value=0, step=50)
             st.caption("Departure window (1800 s) and route capacities come from config/scenarios.json. "
                        "Capacities are modeled assumptions; changing them does not change physical signal throughput.")
             go_sim = st.form_submit_button(" Run Simulation (baseline only)", disabled=not ok or ss.running)
@@ -306,7 +306,7 @@ elif page == "Optimization":
     ok, why = svc.sumo_available()
     with card("Simulation-Based Hill Climbing"):
         st.write("Searches for a vehicle distribution that minimizes the average delay. "
-                 "Step size is 5% of demand, with at most 5 iterations and 25 SUMO evaluations. "
+                 f"Step size is 5% of demand, with at most 5 iterations and {svc.MAX_EVALUATIONS} SUMO evaluations. "
                  "It does not guarantee a global optimum.")
         if run is not None:
             st.caption(f"Active results: {run['evaluations']} evaluations.")
@@ -324,6 +324,8 @@ elif page == "Optimization":
                 config = cfg or svc.build_config(scenario, 42, None)
                 folder = svc.new_run_folder(config)
                 prog = st.progress(0.0)
+                log = st.empty()
+                rows = []
                 with st.status("Running baseline in SUMO...", expanded=True) as status:
                     lb = ss.live_baseline
                     if lb and lb["config"] == config:
@@ -335,7 +337,15 @@ elif page == "Optimization":
                     status.update(label="Running Hill Climbing (real SUMO evaluations)...")
 
                     def on_eval(n, alloc, res):
-                        prog.progress(min(n / 25, 1.0))
+                        rows.append({
+                            "Evaluation": n,
+                            "Status": res.status,
+                            "Delay (s)": res.average_delay_s,
+                            "Clearance (s)": res.clearance_time_s,
+                        })
+                        prog.progress(min(n / svc.MAX_EVALUATIONS, 1.0),
+                                      text=f"Evaluated {n}/{svc.MAX_EVALUATIONS} candidates")
+                        log.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
                     result = svc.run_live_optimization(config, baseline, folder, on_eval)
                     status.update(label="Optimization finished", state="complete")
